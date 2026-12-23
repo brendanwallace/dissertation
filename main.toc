@@ -1,0 +1,72 @@
+\contentsline {chapter}{\numberline {1}Hotspot model shows how location-based superspreading accelerates and reshapes epidemics}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Abstract}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Introduction}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Agent-based hotspot SIR model}{9}{subsection.1.2.1}%
+\contentsline {section}{\numberline {1.3}Results}{11}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Large outbreaks are less likely with hotspot spread}{11}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Outbreak probability driven by first-order factors: $R_0$ and mean risk-tolerance $\bar \rho $}{12}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Hotspot spread increases outbreak sizes for small $R_0$ but decreases them for large $R_0$}{14}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Outbreak dynamics are driven by rise and fall of effective transmission rate}{14}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.5}Variance of risk tolerance distribution increases the pace of outbreak dynamics}{16}{subsection.1.3.5}%
+\contentsline {subsection}{\numberline {1.3.6}Disease recovery time has minimal effect on outbreak dynamics}{17}{subsection.1.3.6}%
+\contentsline {section}{\numberline {1.4}Discussion}{17}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Methods}{21}{section.1.5}%
+\contentsline {subsubsection}{Basic and Effective Reproduction Number}{21}{section*.2}%
+\contentsline {subsection}{\numberline {1.5.1}Model Parameters}{21}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Other Models}{22}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Data availability}{23}{subsection.1.5.3}%
+\contentsline {section}{\numberline {1.6}Supplementary Text}{23}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Branching process model \& disease extinction}{23}{subsection.1.6.1}%
+\contentsline {subsubsection}{Homogeneous case}{24}{section*.3}%
+\contentsline {subsubsection}{Hotspot case}{25}{section*.4}%
+\contentsline {subsection}{\numberline {1.6.2}Integrodifferential equations model}{26}{subsection.1.6.2}%
+\contentsline {subsubsection}{Model derivation and introduction}{26}{section*.5}%
+\contentsline {subsubsection}{Moment relation Lemma}{29}{section*.6}%
+\contentsline {subsubsection}{Basic and effective reproduction numbers}{30}{section*.7}%
+\contentsline {subsubsection}{Mean risk tolerance}{30}{section*.8}%
+\contentsline {subsection}{\numberline {1.6.3}Model parameters}{33}{subsection.1.6.3}%
+\contentsline {subsubsection}{Determining model parameters for simulations}{33}{section*.9}%
+\contentsline {subsubsection}{Recovery time}{34}{section*.10}%
+\contentsline {chapter}{\numberline {2}Trail systems self-organize through individual route optimization}{45}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Abstract}{45}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Introduction}{46}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Results}{49}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Qualitative trail system patterns depend on configurations of destinations}{49}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Environmental properties determine expansiveness of trail system}{50}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Walkers allocate trail budget efficiently}{51}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Network geometry varies predictably with strength of trail preference}{51}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Systems may exhibit multiple attracting states}{52}{subsection.2.3.5}%
+\contentsline {section}{\numberline {2.4}Discussion}{53}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Methods}{57}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Simulation Model Details}{57}{subsection.2.5.1}%
+\contentsline {subsubsection}{The Space}{57}{section*.11}%
+\contentsline {subsubsection}{Points of Interest}{57}{section*.12}%
+\contentsline {subsubsection}{Least-cost Paths}{58}{section*.13}%
+\contentsline {subsubsection}{Search algorithm}{59}{section*.14}%
+\contentsline {subsubsection}{Time and Walker Speed}{60}{section*.15}%
+\contentsline {subsubsection}{Ground Improvement and Decay}{60}{section*.16}%
+\contentsline {subsubsection}{Other details}{60}{section*.17}%
+\contentsline {subsubsection}{Model parameters}{61}{section*.18}%
+\contentsline {subsection}{\numberline {2.5.2}Analyses}{61}{subsection.2.5.2}%
+\contentsline {subsubsection}{Optimality of trail solutions}{61}{section*.19}%
+\contentsline {subsubsection}{Network geometry}{61}{section*.20}%
+\contentsline {subsubsection}{Dynamics}{61}{section*.21}%
+\contentsline {chapter}{\numberline {3}Scales of animal mobility}{70}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Abstract}{70}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Introduction}{71}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Methods}{72}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Data}{72}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Preprocessing and stop detection}{73}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Stop radius and animal speeds}{74}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}Container model}{74}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}Analyses}{76}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Null-model comparison}{76}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.7}Temporal rarefaction}{76}{subsection.3.3.7}%
+\contentsline {section}{\numberline {3.4}Results}{77}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Terrestrial animals display a hidden spatial structure in their movements similar to humans.}{77}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Terrestrial animals have a general pattern of 4 spatial scales, analogous to the building, neighborhood, city, region result seen in human societies.}{78}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Movement mode fundamentally shapes the relationship between species traits and spatial scale.}{79}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Discussion}{79}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Supplementary Text 1 - Extended Figures}{82}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Supplementary Text 2 – Extended Analyses}{87}{section.3.7}%
+\contentsline {chapter}{Bibliography}{107}{chapter*.22}%

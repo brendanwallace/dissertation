@@ -1,0 +1,530 @@
+\section{Tables}\label{tables}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value / Equation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\$\$\textbackslash tau\_+\$\$ & Trail improvement rate & {[}0.01,
+0.2{]} \\
+\$\$\textbackslash tau\_-\$\$ & Trail decay rate & \{0.001, 0.0005\} \\
+\$\$C\_\{trail\}\$\$ & Trail traversal cost & 1.0 \\
+\$\$C\_\{ground\}\$\$ & Ground traversal cost & {[}1.0, 65.0{]} \\
+& Trail preference & \$\$C\_\{ground\}/C\_\{trail\}\$\$ \\
+\$\$W\$\$ & Number of walkers & 10 \\
+\$\$\textbackslash sigma\_\{\textbackslash tau\_+\}\$\$ & Spatial scale
+/ width of trail improvement & 1.0 \\
+\$\$L\$\$ & World side-length (in number of squares) & \{100, 200\} \\
+\end{longtable}
+
+\subsection{\texorpdfstring{\textbf{Table 1. Model
+parameters.}}{Table 1. Model parameters.}}\label{table-1.-model-parameters.}
+
+We show model parameters, descriptions and their value ranges explored
+in the paper.
+
+\section{}\label{section}
+
+\section{Methods}\label{methods}
+
+\subsection{\texorpdfstring{\textbf{Simulation Model
+Details}}{Simulation Model Details}}\label{simulation-model-details}
+
+In our model, agents follow the least-cost paths between target points
+of interest across a 2-dimensional space, improving (decreasing the cost
+of) regions of the space as they move. Improvements slowly decay so that
+the ground reverts back to its original high-cost state.
+
+\subsubsection{The Space}\label{the-space}
+
+While the agents can move in any direction, the ground is quantized into
+a finite (typically either 100 x 100 or 200 x 200) number of 1x1
+unit-distance patches, and ground improvement (i.e.~creation of trail)
+is tracked individually in each square.
+
+\subsubsection{Points of Interest}\label{points-of-interest}
+
+Points of interest (POIs) are added to the simulation and targeted by
+the walkers differently depending on the model scenario.\\
+\textbf{Random Fixed}: We choose N (typically 8 or 16) random points
+anywhere in the space initially, which remain fixed for the duration of
+the simulation. Walkers are assigned target POI by random, and
+reassigned randomly upon reaching a target.\\
+\textbf{Central Place:} One POI is placed at the center of the
+simulation. Walkers begin in the center. For each walker, we generate a
+target POI at a fixed radius from the center in a random position
+(i.e.~a random position on a circle). When a walker reaches its target
+outer POI, that POI is deleted and the walker is reassigned to target
+the central POI. Walkers alternate in this way between the central POI
+and the randomly generated peripheral POIs.\\
+\textbf{Transit:} Walkers start in random positions. Each walker is
+assigned a randomly-generated target POI on the left wall of the
+simulation. When a walker reaches a target on one wall, that POI is
+removed and the walker is assigned a new randomly-generated POI on the
+opposite wall.\\
+\textbf{All Random:} Walkers start in random positions. Each walker is
+assigned a randomly-generated POI anywhere in the simulation. When a
+walker arrives at a POI, that POI is removed and the walker is assigned
+to target a new randomly-generated POI. Boundaries at the edges of the
+simulation are solid (individuals cannot pass through) for all scenarios
+except for All Random with Periodic Boundaries.
+
+\subsubsection{Least-cost Paths}\label{least-cost-paths}
+
+After a walker is assigned a target POI, it computes the least-cost path
+to arrive at that POI. Then it follows that path until reaching its
+destination, even if changes to the landscape occur during transit. Upon
+reaching its destination, the walker is assigned a new POI, computes a
+new least-cost path, and begins moving during the next time step. Paths
+are not restricted to discrete directions; walkers can move in any
+direction as they traverse the space. The cost of a path is the sum of
+the lengths of the path over each patch times the cost (per unit
+distance) of traversing that patch.
+
+\subsubsection{Search algorithm}\label{search-algorithm}
+
+Our model computes least-cost paths with a variation of an algorithm for
+approximate shortest-path computation over a polyhedron by \emph{Kanai
+and Suzuki}.(Kanai \& Suzuki, 2001) The algorithm is as follows:
+
+\begin{itemize}
+\tightlist
+\item
+  Mark the vertices of the polyhedron as nodes in a graph. (Here, the
+  polyhedron is the \(L\times L\) grid of patches, and the corners of
+  the grid patches the vertices.).\\
+\item
+  Introduce edges to connect vertices across faces of the polyhedron.\\
+\item
+  Until an end criterion is met:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Introduce additional nodes uniformly at intermediate positions
+    between vertices along original edges of polyhedral faces. In our
+    model, we add 3 additional nodes in-between existing nodes.\\
+  \item
+    Introduce additional edges connecting the new nodes.\\
+  \item
+    Compute the least-cost path from a start vertex to an end vertex
+    over the graph using Dijkstra's algorithm(Dijkstra, 1959).\\
+  \item
+    Prune all nodes and edges not touched by the least-cost path from
+    the graph.\\
+  \item
+    (End criterion: the algorithm ends when the cost of the least-cost
+    path found decreases by less than 0.1, or after completing three
+    iterations.)\\
+  \end{itemize}
+\item
+  Return the final least-cost path.
+\end{itemize}
+
+Our model's path routing requires approximating a solution to the
+\emph{weighted region shortest path} problem, which is known to be
+technically unsolvable(De Carufel et al., 2014), and very
+computationally expensive even to approximate to a high degree of
+optimality(Bose et al., 2024). We use this approximation algorithm,
+which is reported to be 100-1000 times faster than comparable versions,
+and within 0.4\% of optimal(Bose et al., 2024; Kanai \& Suzuki, 2001).
+
+\subsubsection{Time and Walker Speed}\label{time-and-walker-speed}
+
+Time is discretized for the sake of implementing the simulation on a
+computer. Each simulation update (time step) corresponds to 1 unit of
+time, which we define to be how long it takes for a walker to move the
+length of one patch of ground, which is one unit of length.
+
+\subsubsection{Ground Improvement and
+Decay}\label{ground-improvement-and-decay}
+
+Each patch of ground stores a level of improvement between 0 (no
+improvement) and 1 (maximal improvement). This is translated into cost
+linearly, such that \$\$cost = C\_\{trail\}
+(\textbackslash text\{improvement\}) + C\_\{ground\} (1 -
+\textbackslash text\{improvement\})\$\$\emph{.}
+
+Walkers increase improvement as they move, at the rate of trail
+improvement \$\$\textbackslash tau\_+\$\$\emph{.} Each timestep, the
+distance \emph{d} a walker traversed over a patch (at most 1 per time
+step) triggers a total of \$\$\textbackslash tau\_+\$\$ times \emph{d}
+improvement centered in this patch, with gaussian blur with standard
+deviation of 1 into the surrounding 48 patches (the 7 x 7 grid of
+patches), where distance is computed between the centers of the patches.
+When boundaries are solid, any improvement that would be applied outside
+the boundaries of the simulation is discarded. When boundaries are
+periodic, improvement is applied across the boundaries to the other
+side(s) of the simulation. Ground improvement is capped at 1.
+
+Improvement decreases at trail recovery rate
+\$\$\textbackslash tau\_-\$\$. After walkers move and ground is
+improved, all ground patches' improvement values decrease by
+\$\$\textbackslash tau\_-\$\$, to a minimum of 0.
+
+\subsubsection{Other Details}\label{other-details}
+
+We use 10 walkers for all simulation results presented here. We run most
+simulations for 10,000 time steps.
+
+\subsubsection{}\label{section-1}
+
+\subsubsection{Model parameters}\label{model-parameters}
+
+{[}Table 1 placed here{]}
+
+Model parameters and their ranges are shown in Table 1 here.
+
+\subsection{\texorpdfstring{\textbf{Analyses}}{Analyses}}\label{analyses}
+
+\subsubsection{Optimality of Trail
+Solutions}\label{optimality-of-trail-solutions}
+
+We find the pairwise cost of travel between all points by explicitly
+computing all least-cost paths using the same search algorithm used by
+walkers in the simulation.
+
+We perform the analysis multiple times, using 8, 16, and 32
+randomly-generated fixed points (Random Fixed scenario). For each number
+of points, we consider two different configurations, as well as two
+different max costs: 2.0 and 8.0, for a total of 12 analyses. For each
+analysis, we keep trail recovery fixed and vary trail improvement rate
+\$\$\textbackslash tau\_+\$\$ from 0.01 to 0.2 by increments of 0.01,
+running two simulations at each value. We run each simulation for 10,000
+steps, using 10 walkers on a 100x100 size grid.
+
+\subsubsection{Network Geometry}\label{network-geometry}
+
+We perform the analysis with 10, 15 and 20 POIs. We consider max costs
+of 1.25, 1.5, \ldots, 65.0 (\$\$1.0 + 2\^{}i\$\$ with \$\$i
+\textbackslash in -2, \textbackslash ldots , 6\$\$.). We use
+\$\$\textbackslash tau\_+ = 0.01\$\$ and \$\$\textbackslash tau\_- =
+0.001\$\$, on a L=100 grid with 10 walkers. We consider two different
+configurations of POIs for each setting.
+
+\subsubsection{Dynamics}\label{dynamics}
+
+We perform the analysis multiple times, using 8 and 16
+randomly-generated fixed points (Random Fixed scenario), periodic and
+solid boundary conditions, and two different random configurations of
+points for each combination. We additionally consider a low ground cost
+(2.0) and high ground cost (8.0), and faster trail creation
+(\$\$\textbackslash tau\_+ = 0.01\$\$, \$\$\textbackslash tau\_- =
+0.001\$\$) and slower trail creation (\$\$\textbackslash tau\_+ =
+0.005\$\$, \$\$\textbackslash tau\_- = 0.0005\$\$). We use 10 walkers on
+a 100x100 grid.
+
+For each analysis, we run 64 simulations with identical parameters and
+POI configurations, with different initial positions of walkers set
+randomly. We run each simulation for 20,000 steps. We treat each of 64
+final grids of improvements as 100x100 raster images with values between
+0 and 1. For the dimensionality reduction, we perform Principal
+Component Analysis by finding the singular value decomposition of these
+64 rasters, first converting them into a 10,000 x 64 matrix(Golub \& Van
+Loan, 2013). Denoting the matrix of rasters as A, this gives the
+decomposition,
+
+\$\$A = U \textbackslash Sigma V\^{}\{T\}.\$\$
+
+To visualize how trail systems evolve in the column space of
+\$\$V\^{}T\$\$, we follow a similar procedure, taking snapshots of the
+trail systems every 20 time steps and treating them as raster images. We
+convert each 100x100 image to a 10,000x1 vector, and multiply by
+\$\$V\$\$ (the inverse of \$\$V\^{}\{T\}\$\$, because \$\$V\$\$ is
+unitary) to find the weights of each singular component over time.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+We thank Trevor Branch, Albert Kao and Ben Koger for helpful
+conversations that guided aspects of this work. AMB was supported by the
+H. Mason Keeler Endowed Professorship in Sports Fisheries Management.
+
+\section{}\label{section-2}
+
+\section{References}\label{references}
+
+Aldous, D., \& Barthelemy, M. (2019). Optimal geometry of transportation
+networks. \emph{Physical Review E}, \emph{99}(5), 052303.
+https://doi.org/10.1103/PhysRevE.99.052303\\
+Anderson, K., \& Gaston, K. J. (2013). Lightweight unmanned aerial
+vehicles will revolutionize spatial ecology. \emph{Frontiers in Ecology
+and the Environment}, \emph{11}(3), 138--146.
+https://doi.org/10.1890/120150\\
+Arganda, S., Pérez-Escudero, A., \& de Polavieja, G. G. (2012). A common
+rule for decision making in animal collectives across species.
+\emph{Proceedings of the National Academy of Sciences}, \emph{109}(50),
+20508--20513. https://doi.org/10.1073/pnas.1210664109\\
+Berdahl, A. M., Kao, A. B., Flack, A., Westley, P. A. H., Codling, E.
+A., Couzin, I. D., Dell, A. I., \& Biro, D. (2018). Collective animal
+navigation and migratory culture: From theoretical models to empirical
+evidence. \emph{Philosophical Transactions of the Royal Society B:
+Biological Sciences}, \emph{373}(1746), 20170009.
+https://doi.org/10.1098/rstb.2017.0009\\
+Blake, S., \& Inkamba-Nkulu, C. (2004). Fruit, Minerals, and Forest
+Elephant Trails: Do All Roads Lead to Rome? \emph{Biotropica},
+\emph{36}(3), 392--401.
+https://doi.org/10.1111/j.1744-7429.2004.tb00332.x\\
+Bose, P., Esteban, G., Orden, D., \& Silveira, R. I. (2024).
+\emph{Approximating shortest paths in weighted square and hexagonal
+meshes} (arXiv:2404.07562). arXiv. http://arxiv.org/abs/2404.07562\\
+Bramley, E. V. (2018, October 5). Desire paths: The illicit trails that
+defy the urban planners. \emph{The Guardian}.
+https://www.theguardian.com/cities/2018/oct/05/desire-paths-the-illicit-trails-that-defy-the-urban-planners\\
+Brazil, M., Graham, R. L., Thomas, D. A., \& Zachariasen, M. (2014). On
+the history of the Euclidean Steiner tree problem. \emph{Archive for
+History of Exact Sciences}, \emph{68}(3), 327--354.
+https://doi.org/10.1007/s00407-013-0127-z\\
+Bruce, A. I., \& Burd, M. (2012). Allometric scaling of foraging rate
+with trail dimensions in leaf-cutting ants. \emph{Proceedings.
+Biological Sciences}, \emph{279}(1737), 2442--2447.
+https://doi.org/10.1098/rspb.2011.2583\\
+Buhl, C., Gautrais, J., Louis Deneubourg, J., Kuntz, P., \& Theraulaz,
+G. (2006). The growth and form of tunnelling networks in ants.
+\emph{Journal of Theoretical Biology}, \emph{243}(3), 287--298.
+https://doi.org/10.1016/j.jtbi.2006.06.018\\
+Buhl, C., Hicks, K., Miller, E. R., Persey, S., Alinvi, O., \& Sumpter,
+D. J. T. (2009). Shape and efficiency of wood ant foraging networks.
+\emph{Behavioral Ecology and Sociobiology}, \emph{63}(3), 451--460.
+https://doi.org/10.1007/s00265-008-0680-7\\
+Chanev, M., Dolapchiev, N., Kamenova, I., \& Filchev, L. (2023).
+Application of remote sensing methods for monitoring wild life
+populations: A review. In K. Themistocleous, S. Michaelides, D. G.
+Hadjimitsis, \& G. Papadavid (Eds.), \emph{Ninth International
+Conference on Remote Sensing and Geoinformation of the Environment
+(RSCy2023)} (p.~36). SPIE. https://doi.org/10.1117/12.2681760\\
+Coutts, C., Wenger, R., \& Duncan, M. (2019). Exploratory Analysis of
+Revealed Pedestrian Paths as Cues for Designing Pedestrian
+Infrastructure. \emph{Journal of Urban Planning and Development},
+\emph{145}(4), 05019017.
+https://doi.org/10.1061/(ASCE)UP.1943-5444.0000539\\
+Couzin, I. D., \& Krause, J. (2003). Self-Organization and Collective
+Behavior in Vertebrates. In \emph{Advances in the Study of Behavior}
+(Vol. 32, pp.~1--75). Academic Press.
+https://doi.org/10.1016/S0065-3454(03)01001-5\\
+De Carufel, J.-L., Grimm, C., Maheshwari, A., Owen, M., \& Smid, M.
+(2014). A note on the unsolvability of the weighted region shortest path
+problem. \emph{Computational Geometry}, \emph{47}(7), 724--727.
+https://doi.org/10.1016/j.comgeo.2014.02.004\\
+Deneubourg, J. L., Goss, S., Franks, N., \& Pasteels, J. M. (1989). The
+blind leading the blind: Modeling chemically mediated army ant raid
+patterns. \emph{Journal of Insect Behavior}, \emph{2}(5), 719--725.
+https://doi.org/10.1007/BF01065789\\
+Di Fiore, A., \& Suarez, S. A. (2007). Route-based travel and shared
+routes in sympatric spider and woolly monkeys: Cognitive and
+evolutionary implications. \emph{Animal Cognition}, \emph{10}(3),
+317--329. https://doi.org/10.1007/s10071-006-0067-y\\
+Dijkstra, E. W. (1959). A note on two problems in connexion with graphs.
+\emph{Numerische Mathematik}, \emph{1}(1), 269--271.
+https://doi.org/10.1007/BF01386390\\
+Dipple, A., Raymond, K., \& Docherty, M. (2014). General theory of
+stigmergy: Modelling stigma semantics. \emph{Cognitive Systems
+Research}, \emph{31--32}, 61--92.
+https://doi.org/10.1016/j.cogsys.2014.02.002\\
+Dorigo, M., Bonabeau, E., \& Theraulaz, G. (2000). Ant algorithms and
+stigmergy. \emph{Future Generation Computer Systems}, \emph{16}(8),
+851--871. https://doi.org/10.1016/S0167-739X(00)00042-X\\
+Doyle, P. G., \& Snell, J. L. (n.d.). \emph{Random walks and electric
+networks}.\\
+Edelstein-Keshet, L. (1994). Simple models for trail-following
+behaviour; Trunk trails versus individual foragers. \emph{Journal of
+Mathematical Biology}, \emph{32}(4), 303--328.
+https://doi.org/10.1007/BF00160163\\
+Farji-Brener, A. G., Chinchilla, F., Umaña, M. N., Ocasio-Torres, M. E.,
+Chauta-Mellizo, A., Acosta-Rojas, D., Marinaro, S., de Torres Curth, M.,
+\& Amador-Vargas, S. (2015). Branching angles reflect a trade-off
+between reducing trail maintenance costs or travel distances in
+leaf-cutting ants. \emph{Ecology}, \emph{96}(2), 510--517.
+https://doi.org/10.1890/14-0220.1\\
+Gable, T. D., Johnson-Bice, S. M., Homkes, A. T., Fieberg, J., \& Bump,
+J. K. (2023). Wolves alter the trajectory of forests by shaping the
+central place foraging behaviour of an ecosystem engineer.
+\emph{Proceedings of the Royal Society B: Biological Sciences},
+\emph{290}(2010), 20231377. https://doi.org/10.1098/rspb.2023.1377\\
+Ganskopp, D., Cruz, R., \& Johnson, D. E. (2000). Least-effort
+pathways?: A GIS analysis of livestock trails in rugged terrain.
+\emph{Applied Animal Behaviour Science}, \emph{68}(3), 179--190.
+https://doi.org/10.1016/s0168-1591(00)00101-5\\
+Goldstone, R. L., \& Roberts, M. E. (2006). Self-organized trail systems
+in groups of humans. \emph{Complexity}, \emph{11}(6), 43--50.
+https://doi.org/10.1002/cplx.20135\\
+Golub, G. H., \& Van Loan, C. F. (2013). \emph{Matrix computations} (4.
+ed). Johns Hopkins Univ. Press.\\
+Goss, S., Aron, S., Deneubourg, J.-L., \& Pasteels, J. (1989).
+Self-Organized Shortcuts in the Argentine Ant.
+\emph{Naturwissenschaften}, \emph{76}, 579.\\
+Guihaire, V., \& Hao, J.-K. (2008). Transit network design and
+scheduling: A global review. \emph{Transportation Research Part A:
+Policy and Practice}, \emph{42}, 1251--1273.
+https://doi.org/10.1016/j.tra.2008.03.011\\
+Helbing, D., Keltsch, J., \& Molnár, P. (1997). Modelling the evolution
+of human trail systems. \emph{Nature}, \emph{388}(6637), 47--50.
+https://doi.org/10.1038/40353\\
+Helbing, D., Schweitzer, F., Keltsch, J., \& Molnár, P. (1997). Active
+walker model for the formation of human and animal trail systems.
+\emph{Physical Review E}, \emph{56}(3), 2527--2539.
+https://doi.org/10.1103/PhysRevE.56.2527\\
+Heylighen, F. (2016). Stigmergy as a universal coordination mechanism I:
+Definition and components. \emph{Cognitive Systems Research, Special
+Issue of Cognitive Systems Research -- Human-Human Stigmergy},
+\emph{38}, 4--13. https://doi.org/10.1016/j.cogsys.2015.12.002\\
+Jacobs, J. (1992). \emph{The death and life of great American cities}
+(Vintage Books ed). Vintage Books.\\
+Jin, B., Sun, G., Cheng, H., Zhang, Y., Zou, M., Ni, X., Luo, K., Zhang,
+X., Li, F., \& Wu, X. B. (2019). Goat track networks facilitate
+efficiency in movement and foraging. \emph{Landscape Ecology},
+\emph{34}(8), 2033--2044. https://doi.org/10.1007/s10980-019-00877-w\\
+Jr, C. L. M. (2019). \emph{Strong Towns: A Bottom-Up Revolution to
+Rebuild American Prosperity} (1st edition). Wiley.\\
+Kanai, T., \& Suzuki, H. (2001). Approximate shortest path on a
+polyhedral surface and its applications. \emph{Computer-Aided Design},
+\emph{33}(11), 801--811. https://doi.org/10.1016/S0010-4485(01)00097-5\\
+Kashetsky, T., Avgar, T., \& Dukas, R. (2021). The Cognitive Ecology of
+Animal Movement: Evidence From Birds and Mammals. \emph{Frontiers in
+Ecology and Evolution}, \emph{9}.
+https://doi.org/10.3389/fevo.2021.724887\\
+Kays, R., Crofoot, M. C., Jetz, W., \& Wikelski, M. (2015). Terrestrial
+animal tracking as an eye on life and planet. \emph{Science},
+\emph{348}(6240), aaa2478. https://doi.org/10.1126/science.aaa2478\\
+Kays, R., Davidson, S. C., Berger, M., Bohrer, G., Fiedler, W., Flack,
+A., Hirt, J., Hahn, C., Gauggel, D., Russell, B., Kölzsch, A., Lohr, A.,
+Partecke, J., Quetting, M., Safi, K., Scharf, A., Schneider, G., Lang,
+I., Schaeuffelhut, F., \ldots{} Wikelski, M. (2022). The Movebank system
+for studying global animal movement and demography. \emph{Methods in
+Ecology and Evolution}, \emph{13}, 419--431.
+https://doi.org/10.1111/2041-210X.13767\\
+Koger, B., Deshpande, A., Kerby, J. T., Graving, J. M., Costelloe, B.
+R., \& Couzin, I. D. (2023). Quantifying the movement, behaviour and
+environmental context of group-living animals using drones and computer
+vision. \emph{The Journal of Animal Ecology}, \emph{92}(7), 1357--1371.
+https://doi.org/10.1111/1365-2656.13904\\
+Krause, J., Krause, S., Arlinghaus, R., Psorakis, I., Roberts, S., \&
+Rutz, C. (2013). Reality mining of animal social systems. \emph{Trends
+in Ecology \& Evolution}, \emph{28}(9), 541--551.
+https://doi.org/10.1016/j.tree.2013.06.002\\
+Lewis, J. S., Bailey, L. L., VandeWoude, S., \& Crooks, K. R. (2015).
+Interspecific interactions between wild felids vary across scales and
+levels of urbanization. \emph{Ecology and Evolution}, \emph{5}(24),
+5946--5961. https://doi.org/10.1002/ece3.1812\\
+Lewis, J. S., Spaulding, S., Swanson, H., Keeley, W., Gramza, A. R.,
+VandeWoude, S., \& Crooks, K. R. (2021). Human activity influences
+wildlife populations and activity patterns: Implications for spatial and
+temporal refuges. \emph{Ecosphere}, \emph{12}(5), e03487.
+https://doi.org/10.1002/ecs2.3487\\
+Ma, Q., Johansson, A., Tero, A., Nakagaki, T., \& Sumpter, D. J. T.
+(2013). Current-reinforced random walks for constructing transport
+networks. \emph{Journal of the Royal Society, Interface}, \emph{10}(80),
+20120864. https://doi.org/10.1098/rsif.2012.0864\\
+Macfarlane, R. (2012). \emph{The old ways: A journey on foot}. Viking.\\
+Mcdermid, G., Terenteva, I., \& Chan, X. (2025). Mapping Trails and
+Tracks in the Boreal Forest Using LiDAR and Convolutional Neural
+Networks. \emph{Remote Sensing}, \emph{17}, 1539.
+https://doi.org/10.3390/rs17091539\\
+Miller, N., Garnier, S., Hartnett, A. T., \& Couzin, I. D. (2013). Both
+information and social cohesion determine collective decisions in animal
+groups. \emph{Proceedings of the National Academy of Sciences},
+\emph{110}(13), 5263--5268. https://doi.org/10.1073/pnas.1217513110\\
+Nakagaki, T., Kobayashi, R., Nishiura, Y., \& Ueda, T. (2004). Obtaining
+multiple separate food sources: Behavioural intelligence in the Physarum
+plasmodium. \emph{Proceedings of the Royal Society B: Biological
+Sciences}, \emph{271}(1554), 2305--2310.
+https://doi.org/10.1098/rspb.2004.2856\\
+Newmark, W. D., \& Rickart, E. A. (2012). High-use movement pathways and
+habitat selection by ungulates. \emph{Mammalian Biology}, \emph{77}(4),
+293--298. https://doi.org/10.1016/j.mambio.2012.03.007\\
+Nomoto, M., \& Akomo-Okoue, E. F. (2025). Distribution and structure of
+African forest elephant trails in anthropogenic savanna-mosaic forest,
+Gabon. \emph{Frontiers in Conservation Science}, \emph{6}.
+https://doi.org/10.3389/fcosc.2025.1525065\\
+Pappalardo, L., Manley, E., Sekara, V., \& Alessandretti, L. (2023).
+Future directions in human mobility science. \emph{Nature Computational
+Science}, \emph{3}(7), 588--600.
+https://doi.org/10.1038/s43588-023-00469-4\\
+Perna, A., \& Latty, T. (2014). Animal transportation networks.
+\emph{Journal of the Royal Society Interface}, \emph{11}(100),
+20140334--20140334. https://doi.org/10.1098/rsif.2014.0334\\
+Pinter-Wollman, N., Fiore, S. M., \& Theraulaz, G. (2017). The impact of
+architecture on collective behaviour. \emph{Nature Ecology \&
+Evolution}, \emph{1}(5), 0111. https://doi.org/10.1038/s41559-017-0111\\
+Remis, M. J., \& Jost Robinson, C. A. (2020). Elephants, Hunters, and
+Others: Integrating Biological Anthropology and Multispecies Ethnography
+in a Conservation Zone. \emph{American Anthropologist}, \emph{122}(3),
+459--472. https://doi.org/10.1111/aman.13414\\
+Scheer, T. (n.d.). \emph{Desire paths: How the art of deviant
+pedestrianism shapes MSU campus}. The State News. Retrieved June 12,
+2026, from
+https://statenews.com/article/2023/10/desire-paths-how-the-art-of-deviant-pedestrianism-shapes-msu-campus\\
+Schwaida, S. F., Ennes Cicerelli, R., Almeida, T., de Almeida Cunha, A.,
+Motta de Carvalho, M., Souza Soares, F. H., Marini Filho, O. J., \&
+Allain Saraiva, N. (2025). A long-distance trail as a strategy to
+maintain habitat connectivity in the central Brazilian savanna.
+\emph{Ecosystems and People}, \emph{21}(1), 2500478.
+https://doi.org/10.1080/26395916.2025.2500478\\
+Sridhar, V. H., Li, L., Gorbonos, D., Nagy, M., Schell, B. R.,
+Sorochkin, T., Gov, N. S., \& Couzin, I. D. (2021). The geometry of
+decision-making in individuals and collectives. \emph{Proceedings of the
+National Academy of Sciences}, \emph{118}(50), e2102157118.
+https://doi.org/10.1073/pnas.2102157118\\
+Stears, K., Schmitt, M. H., Peel, M. J., Ramalevha, T., McCauley, D. J.,
+Thompson, D. I., \& Burkepile, D. E. (2025a). Remotely-Sensed Game
+Trails Are a Behavioral Footprint That Explains Patterns of Herbivore
+Habitat Use. \emph{Ecology and Evolution}, \emph{15}(1), e70792.
+https://doi.org/10.1002/ece3.70792\\
+Stears, K., Schmitt, M. H., Peel, M. J., Ramalevha, T., McCauley, D. J.,
+Thompson, D. I., \& Burkepile, D. E. (2025b). Remotely-Sensed Game
+Trails Are a Behavioral Footprint That Explains Patterns of Herbivore
+Habitat Use. \emph{Ecology and Evolution}, \emph{15}(1), e70792.
+https://doi.org/10.1002/ece3.70792\\
+Strandburg-Peshkin, A., Farine, D. R., Crofoot, M. C., \& Couzin, I. D.
+(2017). Habitat and social factors shape individual decisions and
+emergent group structure during baboon collective movement.
+\emph{eLife}, \emph{6}, e19505. https://doi.org/10.7554/eLife.19505\\
+Tattersall, E. R., Burgar, J. M., Fisher, J. T., \& Burton, A. C.
+(2020). Boreal predator co-occurrences reveal shared use of seismic
+lines in a working landscape. \emph{Ecology and Evolution},
+\emph{10}(3), 1678--1691. https://doi.org/10.1002/ece3.6028\\
+\emph{Trample paths \textbar{}}. (n.d.). Retrieved June 20, 2026, from
+https://www.ankowitsch.de/2010/08/trampelpfade/\\
+Tuia, D., Kellenberger, B., Beery, S., Costelloe, B. R., Zuffi, S.,
+Risse, B., Mathis, A., Mathis, M. W., van Langevelde, F., Burghardt, T.,
+Kays, R., Klinck, H., Wikelski, M., Couzin, I. D., van Horn, G.,
+Crofoot, M. C., Stewart, C. V., \& Berger-Wolf, T. (2022). Perspectives
+in machine learning for wildlife conservation. \emph{Nature
+Communications}, \emph{13}(1), 792.
+https://doi.org/10.1038/s41467-022-27980-y\\
+Valderrama-Zafra, J. M., Oya, A., \& Torres-Román, R. (2025). Assessing
+the least effort path in animal movement. \emph{Ecological Informatics},
+\emph{91}, 103415. https://doi.org/10.1016/j.ecoinf.2025.103415\\
+Walter, T., \& Couzin, I. D. (n.d.). TRex, a fast multi-animal tracking
+system with markerless identification, and 2D estimation of posture and
+visual fields. \emph{eLife}, \emph{10}, e64000.
+https://doi.org/10.7554/eLife.64000
+
+\section{Funding}\label{funding}
+
+The authors declare no relevant funding.
+
+\section{Data Availability}\label{data-availability}
+
+The code and data for this model are available at
+https://github.com/brendanwallace/trailsystems
+
+\section{Author Contribution}\label{author-contribution}
+
+B.W. and A.B. conceived the model. B.W. wrote simulation code and
+performed analyses. B.W. wrote the initial draft, B.W. and A.B. reviewed
+and edited.
+
+\section{Competing Interests}\label{competing-interests}
+
+The authors declare no competing interests.

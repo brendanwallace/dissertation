@@ -1,0 +1,207 @@
+\section{Abstract}
+
+Recent human-mobility work reveals how a hidden structure of spatial 'containers' at different scales restricts human movements. The model infers, from a GPS trajectory, how a person conceptualizes neighborhoods, cities, regions, etc., and their probabilities of moving between them. This model resolves a contradiction between an empirical 'scale-free' distribution of trip lengths, and the scales – geographic, administrative and transportation modality – that describe and constrain human behavior.
+
+This raises the complementary question: does animal movement more broadly contain spatial containers at different scales? Using animal trajectories from a range of taxa assembled from Movebank and other sources, we show that indeed avian and terrestrial animals have spatial containers, and an identical characteristic number of scales. We fail to find similar structure for aquatic animals, which we argue may be due to differences in data collection or a more shifting aquatic landscape. We demonstrate that in walking animals, median speed and body length strongly predict the sizes of their containers; whereas we do not find a similar relationship in flying animals.
+
+
+\section{Introduction}
+
+% 1. Power laws & patterns in animal movement
+
+Animal mobility research has exploded in recent years, due to the increased availability of low-cost and small GPS and other trackers \cite{laube_low_2015}.
+One question of recurring interest is whether the distributions of animal trip lengths consistently follow a power-law distribution. 
+As early as 1996, researchers studying the flight paths of albatrosses determined that their movements follow a Levy flight pattern, such that their step lengths are power-law, or 'scale-free', distributed.
+This pattern has been found in jackals,\cite{atkinson_scale-free_2002} spider monkeys, \cite{ramos-fernandez_levy_2004} and many others \cite{mashanova_evidence_2010}; and shown to be mathematically-optimal for predatory exploration under various environmental conditions \cite{humphries_environmental_2010, reynolds_levy_2009}.
+
+% 2. Scale-free distributions create a contradiction
+
+These findings are not universally accepted, and challenged on empirical grounds \cite{benhamou_how_2007, edwards_revisiting_2007, edwards_overturning_2011}.
+Additionally, if movement distances of animals are power-law distributed, this implies that their behavior lacks any characteristic spatial scales\cite{newman_power_2005}.
+But this raises a contradiction, in that animal movement is thought to contain multi-level scales of organization in time and space, reflecting such scales in the environtment \cite{benhamou_scales_2014}.
+
+
+% 3. Power laws & patterns in human movement
+
+Human mobility research, similarly increased in recent decades\cite{pappalardo_future_2023}, has contended with the same contradiction between scale-free distribution of trips-lengths \cite{brockmann_scaling_2006, gonzalez_understanding_2008, schlapfer_universal_2021}, and the intuitive way that human movement is distinctly scaled. Human travel is dictated by different modes of transportation, which operate at different spatial scales: e.g. moving between buildings in a neighborhood is done on foot; moving between neighborhoods in car, on bike or public transit; etc \cite{zhao_explaining_2015}.
+
+A recent paper by computational social scientists Alessandretti et al resolves this contradiction \cite{alessandretti_scales_2020}. In it, researchers show that trips made at multiple distinct scales can produce a power-law distribution in aggregation. These researches produce a model that infers, from a human GPS trace, a nested set of hierarchical containers (a building, within a neighborhood, within a city, etc.) with associated probabilities of transitioning between hierarchical levels. Their model finds a consistent number of scales in movement – on average 4 – as well as noticeable differences in the number of scales when broken down by gender, and country, which may be used as diagnostics for inequities and regional differences in mobility.
+
+% 4. Scales model applied to animals? I.e. raise the question & demos results
+
+The scales of human mobility result raises the complementary question: do other animals' movements also contain scales? 
+If a similar structure of nested containers underlies animal movement across taxa, their aggregation could identically explain the empirical power-law distributions of trip lengths. 
+If the \textit{Container} model is a poor fit for animal movement in general, this suggests that hierarchical patterns are a unique aspect of human behavior and our relationship with the built environment.
+Using animal trajectories from a range of taxa assembled from \textit{Movebank} and other sources, we show that indeed avian and terrestrial animals have spatial containers, and an identical characteristic number of scales to the number found in humans. We do not find a similar structure for aquatic animals, which we argue may be due to differences in data collection or a more shifting aquatic landscape. We demonstrate that in walking animals, median speed and body length strongly predict the sizes of their containers; whereas we do not find such a relationship in flying animals.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{c3/figures/1-container-model.png}
+\caption{\textbf{Container model.} The Container model from Scales of Human Mobility detects hidden spatial structure in GPS trajectories. (a) Raw GPS trajectories are preprocessed into `stops' (circles) and `trips' (straight lines). (b) A dendrogram of stops is constructed using complete-linkage clustering, also known as farthest neighbor clustering.
+Dashed lines are slices of the dendogram, which are the $N$ potential container layers, where $N$ is the number of `stops'.
+(c) Container layers are identified using a maximum-likelihood method and an AIC criterium to avoid overfitting.
+(d) Example trajectories and resultant containers for African bush elephant, Eurasian oystercatcher, and California sea lion.}
+\label{fig:1container-model}
+\end{figure}
+
+
+
+\section{Methods}
+
+\subsection{Data}
+
+We identified all studies from the Movebank Data Repository \cite{kays_movebank_2022} with publically available (CC0, CC BY or CC BY NC licences) GPS data. We downloaded the most recent 30 days of data from each study using the available `EURING\_30' filter, computed the median interval between GPS points, and considered only studies with <= 60 minute intervals. We discarded all studies with data errors when downloaded, or whose download timed out after 15 minutes, and we kept data from individual animals with at least 60 days of data. This yielded 124 species from 132 datasets totalling 3531 individual animals. 
+% These studies are shown in [methods table 1].
+
+\subsection{Preprocessing and stop detection}
+
+We downsampled all data to 60-minute intervals for consistency.
+
+We removed sequential GPS points with identical coordinates, which we identified as likely artifacts from data-collection and cleaning.
+We preprocessed the GPS trajectories with the Infostop algorithm \cite{aslak_infostop_2020} to identify stops using a fixed radius and staying-time – if an animal remained within a set radius (see below) for at least the staying-time (we used 60m), this position is labeled as a stop, which can later be revisited. We allowed the detection of 'singleton' stops – stops which were never revisited.
+
+\subsection{Stop radius and animal speeds}
+
+Stop detection is a nontrivial preprocessing-step, and the use of arbitrarily-chosen parameters in this step leads to inconsistency in mobility research across fields \cite{smolak_optimalstop_2027}. Additionally, as we compared across many taxa, we needed to consider that animals' relevant spatial scales may differ widely \textit{(30 meters to an elephant is different than 30 meters to a tortoise)} \cite{levin_problem_1992}.
+
+To account for this, we evaluated three methods of choosing the radius used for stop detection. First, we considered stop-detection radii fixed of 10, 30, and 90 meters. We considered radii that vary per species based on the distribution of step-lengths in that species' GPS trajectory. To account for intervals of different lengths, we converted steps to speeds, chose the 10th, 20th, and 30th percentile speeds, and finally converted these to the distance an animal would travel in one hour at that speed. Finally, for each species, we identified stops multiple times using a range of radii. We found the radius which maximized the number of stops identified. We chose this radius, as well as the least radius which produced at least 90\% this number of stops, and the least radius which produced at least 80\% this number of stops. This process is discussed in more detail in Supplementary Note 1.
+
+
+\subsection{Container model}
+We identify containers of mobility using the model as described by Alessandretti et al (Alessandretti et al., 2020), and available at [github link].
+We include a description of the model here.
+
+The model considers the trajectory of a single individual, animal or human, and produces a set of hierarchically-nested containers at different scales, probabilities of transitioning at different scales, and individual place-attractivenesses.
+Together, these objects describe the movement constraints of that individual.
+
+The algorithm to produce the model for an individual is as follows.
+
+\begin{enumerate}
+	\item Preprocess the trajectory into stops and trips (see above).
+	\item Compute the complete-linkage or farthest-neighbor clustering of all stops (see, e.g. (Hubert, 1974)). If there are n stops, the complete linkage is n - 1 many partitions li of the stops such that
+	\begin{itemize}
+		\item l0 is the trivial partition in which all stops are in separate subsets;
+		\item ln-1 the trivial partition containing a single subset of all stops; and
+		\item lk is the partition made by combining the two subsets in lk-1 with the least distance between them, where distance is the greatest distance between any two stops in the separate subsets.
+	\end{itemize}
+	\item Construct the null model with no containers, and probability aj of moving to location j. 
+	\item Consider all partitions li from 2., where each partition represents a possible set of containers with which to update the model. For each partition, use a maximum-likelihood approach to compute scale-transition probabilities and place-attractiveness values. 
+	\item Select the partition which maximizes the likelihood of the trips made in (1), and use an AIC criterion to determine if this improves the model (use of AIC appropriately penalizes the model for including additional parameters). If the model is improved, add this scale of container to the model and return to (3), otherwise exit.
+\end{enumerate}
+
+This model is illustrated in Figure 1.
+
+\subsection{Analyses}
+
+%TODO(brendan): write this section. Analyses we do. Number of scales, container-size vs physical traits
+
+
+\subsection{Null-model comparison}
+
+To validate our results, we compare animal GPS trajectories to those produced by random walks. We simulate a random walk with exponential-length steps, with a range of rates. Steps are exponentially distributed with rate $r = {8, 16, 32, 64, 128, 256, 512, 1024, 2048}$ meters, taken once per hour. We run 6 trials each, for 730 days (2 years). We then run the model over these synthetic random-walk traces and revisit the analyses of the main results and other validation steps with this additional class of movement.
+
+\subsection{Temporal rarefaction}
+
+For each animal, we run the scales model with the most recent 30, 60, 90, 120, 150, 180, 365 and 730 days of data and compare the results. We include random walkers with exponential-length steps across a range of rates. For all, we include a maximum of 10 individuals per (species x study). We use 30th-percentile step-length for the stop-detection radius. Some animals' trajectories are shorter than 730 days (2 years); to address this, we look at the actual number of days seen in the data, rather than the number of days we limited the trajectory to. We consider the number of stops, the number of identified scales, and the relationship between container-size and median step length; all as functions of the length of the GPS trajectory.
+
+\section{Results}
+
+\subsection{Terrestrial animals display a hidden spatial structure in their movements similar to humans.}
+
+We found [3375] individual animals across [124] species that met our data-inclusion criteria. In [365] individuals, we were unable to identify any stops, and in a further [690], fewer than 10 stops over the whole trajectory. In cases with no stops, there are by definition no spatial scales, and the model identifies no or trivial spatial scales with very few stops. The remaining [2841] individual animals across [113] species largely showed patterns of 2+ scales.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Movement &  Stops & Individuals & Species & $<2$ scales & $\geq2$ scales \\
+\midrule
+\multirow[t]{3}{*}{Walk} & 0 & 23 & 5 & 23 & 0 \\
+ & 1-9 & 124 & 11 & 105 & 19 \\
+ & 10+ & 783 & 33 & 19 & 764 \\
+\cline{1-6}
+\multirow[t]{3}{*}{Fly} & 0 & 231 & 21 & 231 & 0 \\
+ & 1-9 & 343 & 47 & 237 & 106 \\
+ & 10+ & 1855 & 74 & 27 & 1828 \\
+\cline{1-6}
+\multirow[t]{3}{*}{Swim} & 0 & 111 & 2 & 111 & 0 \\
+ & 1-9 & 34 & 4 & 27 & 7 \\
+ & 10+ & 27 & 2 & 1 & 26 \\
+\cline{1-6}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Number of stops and scales by movement mode.}}
+\label{tab:stops-and-scales}
+\end{table}
+
+
+We found that a species' movement mode – whether animals walk, fly or swim – was highly determined whether we identified stops and spatial scales in its movement. Aquatic species predominantly had no or very few stops (>80\%). In walking and flying species this was reversed, with greater than 80\% of individuals in both categories containing sufficiently many stops and spatial scales. This is shown in \ref{fig:2-number-of-scales}.
+
+\begin{figure}[bt]
+\centering
+\includegraphics[width=\linewidth]{c3/figures/2.png}
+\caption{\textbf{Number of scales.} Walking and flying species have a characteristic 4 scales, similar to humans (mean 4.18 and 3.80 respectively). Swimming species, in the rare cases in which their movement trajectories contain scales, tend to have fewer (mean 2.85).}
+\label{fig:2-number-of-scales}
+\end{figure}
+
+
+\subsection{Terrestrial animals have a general pattern of 4 spatial scales, analogous to the building, neighborhood, city, region result seen in human societies.}
+
+Similar to humans, we found that walking and flying species display an average of 4 spatial scales to their movement (Fig. 2). This average is consistent across multiple species, as we see by aggregating across species and across individuals; and it does not depend strongly on the stop-detection radius used (see S Note 1).
+
+We found through direct comparison and temporal rarefaction, that this number of scales is relatively insensitive to the duration of data observed. GPS trajectories of at least 60 days contain this number of scales, and increasing the data considered for a single individual does not tend to increase the number of scales identified.
+
+These results are in contrast to random-walk models, where the number of scales observed increases over a longer range with the amount of data observed, up to an average of at least 6 scales (see S Note 2).
+
+\subsection{Movement mode fundamentally shapes the relationship between species traits and spatial scale.}
+
+In walking species, we found a linear relationship between the animal's median speed and the size of their smallest spatial-container, accounting for just over half of the variance ($R^2$ of 0.552, p < 0.000014). We found a less strong relationship between walking species' median body length and the size of their smallest spatial container, accounting for over a quarter of the variance ($R^2$ of 0.263, with p < 0.007398). However, we found median speed and body length covary strongly (covariance of 0.769431), and a linear model with only median speed outperformed a linear model with both factors or just body length.
+
+In flying species, we found a much weaker relationship with median speed ($R^2$ of 0.101, with p < 0.03), and no significant relationship with body length.
+
+
+\section{Discussion}
+
+%I. Yes, scales.
+
+Our analysis shows that across a range of taxa, walking and flying animals' movements contain a consistent number of hidden spatial scales. The number of these scales is identical to humans, and appears robust to many different methodological choices.
+
+The method we used to detect spatial scales is based on a complete-linkage clustering algorithm, along with a maximum-likelihood-based refinement of transition probabilities between containers and locations. This approach was shown to produce a model of movement with several properties that much better matched empirical data than competing models of human mobility, such as the Explore and Preferential Return model (needs citation). This approach, outlined in the [Alessandretti paper], raises the question of whether nested spatial scales are a feature of the human built environment, and the distinct modes of transportation people use to travel at different scales. That animal movement – and even random-walk model movement – contains scales as well suggests, instead, that there is something more innate or basic to this hierarchical pattern of space use.
+
+% II. Not in swimmers.
+
+In aquatic species, however, we don't detect hidden spatial structures. In fact, in many cases our model does not even detect stops. In ram-ventilating species such as sharks, who must swim to push water through their gills, this is no surprise. However, in many species we observed ballistic-style movement and little stopping. These animals may contain spatial structure to their movement, but to detect it we would need to consider much larger areas, as discussed in [references from AB]. Additionally, stopping and point-of-interest occurring relative to a moving aquatic landscape may happen at a comparable spatial scale to terrestrial species, but so long as these are stationary with respect to a moving background they will appear to our model as non-stationary vis-a-vis GPS trajectory detection.
+
+% III. Speed vs container size
+
+In their original work, Alessantretti et. al. show a meaningful correlation between the size of an individual's smallest spatial container and the level of urbanization and walkability score[cite walkability] of the area surrounding their home (Alessandretti et al., 2020). They attribute this (do they? I can't find this in the paper so maybe I attribute it to that or it seems obvious) finding to a combination of destinations being further and closer in urban vs rural settings, and a difference in primary transportation mode – driving in rural settings; walking more frequently in urban settings. The authors also show that women in countries with high degrees of gender inequality (defined as the Gender Inequality Index of their country) have relatively more containers than their male counterparts, indicating a meaningful correlation between the number of containers that comprise a spatial-scales structure, and the level of gender-based transportation constraint.
+
+In animals, we observed a wide range of smallest-container sizes across different species. In walking animals, we show these sizes to be strongly correlated to an animal's overall speed (defined as their median speed between GPS pings), as well as correlated to their species' typical body length. This may be analogous to transportation modes in humans (more to this?). 
+Unexpectedly, we found no such correlations in flying species, suggesting a lack of constraint or structure in flying animals movements. (not sure how to word this). 
+
+The amount of energy an animal must expend to travel is generally thought to be greatest for walking or running on land, followed by flying and then swimming. The fact that aquatic species have very few or no scales is consistent with the interpretation that more numerous and finer-grained scales counterintuitively indicates constrained movement. Because the energetic costs of swimming is consistently low, these animals can move great distances to look for food or pursue other behavioral imperatives, and this could lead to less constrained spatial structure. Recent work has identified a much wider range in the energetic cost of flying than other movement modes, and found that flying may be at times more expensive than running or even less expensive than swimming (Scacco et al 2026). In this light, the lack of predictable structure in the spatial scale of flying species may reflect the greater heterogeneity in the energetic landscapes flying animals face.
+
+% IV. Random walks analysis.
+
+Write this section after the random-walk stuff.
+
+% V. Limitations
+
+We speculate that in some cases, data with finer temporal resolution would reveal finer-grained behaviors and spatial structure. We relied on GPS trajectories with hourly positions, and therefore stops that occurred for less than 60 minutes would often not appear in our analysis. This could especially affect smaller animals, whose spatial and temporal scales both may be much smaller than those of larger animals. In these cases, finer-grained data could reveal an additional lower level of spatial containers, or identify scales at all in some of the individuals for which our model did not identify stops.
+
+In our investigation of a random-walk null model, we were initially surprised to find that a synthetic trajectory could produce spatial structures. However, this result comes about because the implicit null model in the algorithm used by Alessendretti et al., does not have a spatial component: the null assumption is rather that all stops are equivalently likely to be visited from any other. Therefore, the trace generated by a random walk, in which a walker is much more likely to visit nearby locations than distant ones, will of course generate spatial preferences which the model identifies as structure.
+
+This choice of null model has its origin in the history of human mobility models, which often neglect a spatial component, such as EPR. Future work could investigate whether a model with a simple spatial assumption in its null model – such as assuming visitation-likelihood in proportion to the reciprocal of square distance, or the so-called gravitation rule – could differentiate between randomly-generated GPS traces and those generated by a real animal.
+
+% VI. Future directions
+
+GPS trajectories are extremely high-dimensional data: some trajectories have millions of points or more. The Scales model provides a simple way to reduce the dimensionality of these data to simpler spatial objects that capture and describe the way an individual uses space and we think there's great utility to the simple algorithm applied here to detect them.
+
+Some questions we have:
+How consistent are the containers between individuals sharing the same space?
+
+From the intro:
+Additionally, this analysis could help better contextualize human mobility, answering calls to unify the two fields(Demsar et al., 2021; Miller et al., 2019).
+
+% TODO: (Write this section)
+

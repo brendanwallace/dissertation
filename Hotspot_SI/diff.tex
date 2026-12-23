@@ -1,0 +1,715 @@
+\documentclass[9pt,twoside,lineno]{pnas-new}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL old-supplement.tex   Fri Feb 21 17:57:18 2025
+%DIF ADD supplement.tex       Fri Feb 21 09:55:00 2025
+% Use the lineno option to display guide line numbers if required.
+
+\templatetype{pnassupportinginfo}
+
+\title{Hotspot model shows how location-based superspreading accelerates and reshapes epidemics}
+\author{Brendan Wallace, Dobrimir Dimitrov, Laurent Hébert-Dufresne, Andrew Berdahl}
+
+\correspondingauthor{Brendan Wallace.\\E-mail: bwbw@uw.edu}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{{\protect\color{red}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+%% Comment out or remove this line before generating final copy for submission; this will also remove the warning re: "Consecutive odd pages found".
+% \instructionspage  
+
+\maketitle
+
+
+%% Adds the main heading for the SI text. Comment out this line if you do not have any supporting information text.
+\SItext
+
+\tableofcontents
+
+
+\section{Branching process model \& disease extinction}
+\label{sec:branching-process-model}
+
+A newly invading disease in a large population grows approximately exponentially as $(R_0)^t$ where $R_0$ is the basic reproduction rate of that disease and $t$ is a measure of time, as each infected agent infects $R_0$ others before recovering.
+However, in real life as in our stochastic agent-based model, there is some probability of the invading disease failing to cause a large outbreak.
+Here we derive an approximate expression for the probability of \DIFdelbegin \DIFdel{this outcome}\DIFdelend \DIFaddbegin \DIFadd{no large outbreak occuring}\DIFaddend , called "extinction" of the disease \DIFaddbegin \DIFadd{and denoted $\tau$}\DIFaddend , using a branching process approximation.
+
+We make the following assumptions:
+
+\textbf{1. Branching process assumption}  
+
+We treat all newly infected individuals as the first and only infected individuals in new simulations with $N$ susceptible agents, rather than considering the decreasing pool of susceptible individuals in the simulation as an outbreak progresses.
+
+\textbf{2. Unbiased risk tolerance assumption}
+When a new individual is infected, we treat their risk tolerance as drawn randomly from the population distribution of risk tolerances, rather than being drawn with bias towards higher risk tolerances due to the increased likelihood of infection in such individuals.
+
+\textbf{3. Large N, small $\beta$ assumption}
+
+We take N to be very large and $\beta_c$ to be very small, with $N \beta_c = R_0$ constant. (This is not strictly necessary, but allows for a few nice simplifications of the results.)
+
+\subsection{Homogeneous case}
+
+
+Suppose an infected individual is introduced to a susceptible population of $N$ individuals. For simplicity, assume $D = 1$ (see \DIFaddbegin \DIFadd{section }\DIFaddend \ref{sec:recovery-time} for other choices of $D$). We begin with the homogeneous case, $\beta_h = 0$, $\rho_i = 0$, and therefore $R_0 = \beta_c N$.
+
+Let random variables $X_i$ represent the number of infections caused by the $ith$ infection before that infected agent recovers.  $X_0$, the infections caused by the initial infection, is binomial with
+
+\begin{equation}
+    P(X_0 = n) = \dbinom{N}{n} \beta_c^n (1 - \beta_c)^{N - n}.
+\end{equation}
+
+Now with (\textbf{1. Branching process assumption}), we treat all $X_i$ as i.i.d. binomial with $p=\beta_c$ and $N=N$, so that \DIFaddbegin \DIFadd{with $\tau$ being the probability of disease extinction,
+}\DIFaddend 
+
+\begin{equation}
+\tau = \sum_{n = 0}^{N} P(X_0=n) \tau^n = (1 + \beta_c(\tau - 1))^N.
+\end{equation}
+
+Since with $P(X = 0)$, the first infection causes zero infections and the disease goes extinct, but with probability $P(X = n)$, $n$ identical processes begin which \textit{all} go extinct with probability $\tau^n$. The closed form expression is the probability generating function (PGF) for the binomial distribution, which we are justified in using under the assumption that all $X_i$ are i.i.d. binomial.
+
+
+And with (\textbf{3. Large $N$, small $\beta$ assumption}) we consider the limit,
+
+\begin{equation}
+\tau \approx \lim_{N \to \infty} \left(1 + \frac{\beta_c N (\tau - 1)}{N}\right)^N = e^{\beta_c N (\tau - 1)} = e^{R_0 (\tau - 1)}.
+\end{equation}
+
+Alternatively, taking the limit of $N \to \infty$ while holding $\beta_c N$ constant we replace the binomial $X_i$ with a Poisson variable and use the probability generating function for a Poisson variable to arrive at the equivalent result.
+
+\subsection{Hotspot case}
+
+Next we consider the full hotspot case.
+
+Let $\rho_0$ be the risk tolerance of an initial infected agent introduced to a population of $N$ susceptible individuals, with $\beta_c$, $\beta_h$ > 0 and $D = 1$, and look for the probability of extinction in a similar branching process. However, we must be careful here in noting that $\tau$ may depend on \DIFdelbegin \DIFdel{the initial }\DIFdelend \DIFaddbegin \DIFadd{which initial agent is }\DIFaddend randomly drawn so we write $\tau(\rho_0)$, and define $\tau = E[\tau(\rho_0)]$. 
+
+The first infected agent visits the hotspot during their infection with probability $\rho_0$. \DIFdelbegin \DIFdel{In this case}\DIFdelend \DIFaddbegin \DIFadd{If they do visit the hotspot}\DIFaddend , they infect other agent $j$ through hotspot spread with probability: \begin{equation}
+\int_{0}^{1}\rho_j \beta_h d\rho_j = \bar\rho \beta_h
+\end{equation}
+Combined with community spread, this is $\beta_c + (1 - \beta_c)(\bar\rho \beta_h)$, or taking $\beta_c, \beta_h << 1$ and ignoring terms of $o(\beta^2)$, just $\beta_c + \bar\rho \beta_h$. 
+
+With probability $\rho_0$ the first agent does not visit the hotspot, and infects other agents with conditional probability $\beta_c$.
+
+This leads to, (with $p_0$ given),
+
+\begin{equation}
+P(X_0 = n) =
+    \rho_0 \dbinom{N}{n}
+        ((\beta_c + \rho_j \beta_h)^n
+        (1 - (\beta_c + \rho_j \beta_h))^{N - n}) +
+    (1 - \rho_0) \dbinom{N}{n}\beta_c^n (1 - \beta_c)^{N - n}.
+\end{equation}
+
+It is important to note that individual 0 either visits the hotspot during their infectious period or does not, so $\rho_0$ is realized only once not for each interaction. Conversely, all other individuals have iid probabilities $\bar\rho$ of visiting the hotspot over this period after considering first their draws from the risk tolerance distribution and then the realizations of their risk taking behavior.
+
+In expectation, we may replace $\rho_0$ above with $\bar\rho$. Then, making use of the \textbf{1. Branching process assumption} and \textbf{2. Unbiased risk tolerance assumption}, we have $X_i = X_0$.
+So we can now calculate the branching process extinction probability,
+
+\begin{equation}
+\begin{aligned}
+\tau &= \sum_{n = 0}^N P(X_0) \tau^n \\
+     &= \sum_{n = 0}^N \left(\bar\rho \dbinom{N}{n}
+        (\beta_c + \bar\rho \beta_h)^n
+        (1 - (\beta_c + \bar\rho \beta_h))^{N - n} +
+    (1 - \bar\rho) \dbinom{N}{n}\beta_c^n (1 - \beta_c)^{N - n}\right)\tau^n\\
+     &= \bar \rho \sum_{n = 0}^N \left(\dbinom{N}{n}
+        (\beta_c + \bar\rho \beta_h)^n (1 - (\beta_c + \bar\rho \beta_h))^{N - n}\right)\tau^n
+        + 
+    (1 - \bar\rho) \sum_{n = 0}^N \left(\dbinom{N}{n}\beta_c^n (1 - \beta_c)^{N - n}\right)\tau^n\\
+    &= \bar\rho (1 + (\beta_c + \bar\rho\beta_h)(\tau - 1))^N + (1 + \bar\rho)(1 - \beta_c(\tau - 1))^N
+\end{aligned}
+\end{equation}
+
+Similar to the homogeneous case, we use (\textbf{3. Large N, small $\beta$ assumption}) to consider these terms as $N$ increases while $R_0$ remains fixed. 
+
+\begin{equation}
+\lim_{N \to \infty} (1 + (\beta_c + \bar\rho \beta_h)(\tau - 1))^N
+= \lim_{N \to \infty} (1 + \frac{(\beta_c + \bar\rho \beta_h)N(\tau - 1)}{N})^N
+= e^{(\beta_c + \bar\rho \beta_h)N(\tau - 1)},
+\end{equation}
+
+and 
+
+\begin{equation}
+\lim_{N \to \infty} (1 + \beta_c(\tau - 1))^N
+= \lim_{N \to \infty} (1 + \frac{\beta_c N(\tau - 1)}{N})^N
+= e^{\beta_c N(\tau - 1)}.
+\end{equation}
+
+This leads to
+\begin{equation}
+    \tau = \bar\rho e^{(\beta_c + \bar\rho \beta_h)N(\tau - 1)} + (1 - \bar\rho)e^{\beta_c N (\tau - 1)}.
+\end{equation}
+
+
+\section{Integrodifferential equations model}
+\label{sec:integrodifferential}
+
+
+\subsection{Model derivation and introduction}
+
+As $N$ grows large, instead of considering individuals with individual risk tolerance values $\rho_i$ we consider the population \textit{density} as a function of $\rho$, where $S(\rho)$, $I(\rho)$, and $R(\rho)$ are the susceptible, infected, and recovered population densities with risk tolerance value $\rho$, respectively.
+
+Then, we consider how the population density at a given value of $\rho$ changes over time.
+So we look for $\frac{\partial S(\rho)}{\partial t}$, and $\frac{\partial I(\rho)}{\partial t}$ and $\frac{\partial R(\rho)}{\partial t}$, where S, I, and R are functions of both time $t$ and risk tolerance $\rho$ so we use partial derivatives.
+
+Starting with $\frac{\partial S(\rho)}{\partial t}$, we must consider community spread and hotspot spread.
+
+The entire infected population acts through community spread to infect the susceptible population equally at all values of $\rho$, so that community spread at risk value $\rho$ is equal to
+\begin{equation}
+\beta_c S(\rho) \int_{0}^{1}I(\tilde\rho)d\tilde\rho,
+\end{equation}
+where $\tilde\rho$ is the risk tolerance of integration over the infected population.
+
+Simultaneously, fraction $\rho$ of the susceptible population \DIFdelbegin \textemph{with risk tolerance $\rho$) \DIFdelend \DIFaddbegin \emph{\DIFadd{with risk tolerance $\rho$}} \DIFaddend visits the hotspot and is infected by the proportion of all densities of $I$ which also visit the hotspot. This leads to hotspot infections equal to
+
+\begin{equation}
+\beta_h \rho S(\rho) \int_0^1 \tilde\rho I(\tilde \rho) d\tilde\rho.
+\end{equation}
+Therefore, we have
+
+\begin{equation}
+\frac{\partial S(\rho)}{\partial t} =
+    -\beta_c S(\rho) \int_{0}^1 I(\tilde\rho) d\tilde\rho
+    -\beta_h \rho S(\rho) \int_{0}^1 \tilde\rho  I(\tilde\rho) d\tilde\rho,
+\end{equation}
+and,
+
+\begin{equation}
+\frac{\partial I(\rho)}{\partial t} =
+    \beta_c S(\rho) \int_{0}^1 I(\tilde\rho) d\tilde\rho
+    +\beta_h S(\rho) \rho \int_{0}^1 \tilde\rho I(\tilde\rho) d\tilde\rho
+    -\frac{1}{D} I(\rho),
+\end{equation}
+
+with fraction  $1/D$ of the infected population recovering.
+
+
+For convenience, we introduce the following short-hands for the ``moments'' of $I(\rho)$ and $S(\rho)$,
+
+\begin{equation}
+    S := \int_{0}^{1} S(\rho) d\rho
+\end{equation}
+and
+\begin{equation}
+    I := \int_{0}^{1} I(\rho) d\rho
+\end{equation} 
+are the zeroth moments.
+
+\begin{equation}
+    \overset{(1)}S := \int_{0}^{1} \rho S(\rho) d\rho
+\end{equation}
+and
+\begin{equation}
+    \overset{(1)} I := \int_{0}^{1} \rho I(\rho) d\rho
+\end{equation}
+are the first moments.
+
+And in general,
+\begin{equation}
+    \overset{(n)}{S} := \int_{0}^{1} \rho^n S(\rho) d\rho
+\end{equation}
+and
+\begin{equation}
+    \overset{(n)}{I} := \int_{0}^{1} \rho^n I(\rho) d\rho
+\end{equation}
+are the nth moments.
+
+Written with these short-hands,
+
+\begin{equation}
+\frac{\partial S(\rho)}{\partial t} =
+    -\beta_c S(\rho) I
+    -\beta_h \rho S(\rho) \overset{(1)} I,
+\end{equation}
+and
+\begin{equation}
+\frac{\partial I(\rho)}{\partial t} =
+    \beta_c S(\rho) I
+    + \beta_h \rho S(\rho) \overset{(1)} I - \frac{1}{D} I(p)
+\end{equation}
+
+% TODO - pick up here.
+
+
+\subsection{Moment relation Lemma}
+
+As a lemma we'll show that
+\begin{equation}
+\frac{d \overset{(n)}S }{dt} =
+    -\beta_c \overset{(n)}{S}  I
+    -\beta_h \overset{(n+1)}{S} \overset{(1)} I,
+\end{equation}
+and
+\begin{equation}
+\frac{d \overset{(n)}{I}}{dt} =
+    \beta_c \overset{(n)}{S} I
+    + \beta_h \overset{(n+1)}{S} \overset{(1)} I - \frac{1}{D} \overset{(n)}{I}.
+\end{equation}
+
+(Recall that $\overset{(n)} S$ and $\overset{(n)} I$ are not functions of $\rho$ because they are the results of integrations performed over $\rho$)
+
+We prove this Lemma by differentiating, such that
+
+\begin{equation}
+\begin{aligned}
+\frac{d \overset{(n)} S}{dt}
+&= \frac{d}{dt}\left(\int_{0}^{1} S(\rho) \rho^n d\rho\right) \\
+&= \int_{0}^{1} \frac{\partial S(\rho)}{\partial t} \rho^n d\rho \\
+&= \int_{0}^{1} (-\beta_c S(\rho) I - \beta_h \rho S(\rho) \overset{(1)} I) \rho^n d\rho  \\
+&= -\beta_c (\int_{0}^{1} S(\rho) \rho^n d\rho) I
+    - \beta_h (\int_{0}^{1} S(\rho) \rho^{n + 1} d\rho) \overset{(1)} I\\
+&= -\beta_c \overset{(n)} S I - \beta_h \overset{(n + 1)}S \overset{(1)} I
+\end{aligned}
+\end{equation}.
+Similarly,
+\begin{equation}
+\begin{aligned}
+\frac{d \overset{(n)} I}{dt}
+&= \frac{d}{dt}\left(\int_{0}^{1} I(\rho) \rho^n d\rho\right) \\
+&= \int_{0}^{1} \frac{\partial I(\rho)}{\partial t} \rho^n d\rho \\
+&= \int_{0}^{1} (\beta_c S(\rho) I + \beta_h \rho S(\rho) \overset{(1)} I - \frac{1}{D}I(\rho)) \rho^n d\rho  \\
+&= \beta_c (\int_{0}^{1} S(\rho) \rho^n d\rho) I
+    + \beta_h (\int_{0}^{1} S(\rho) \rho^{n + 1} d\rho) \overset{(1)} I
+    - \frac{1}{D} (\int_{0}^{1} I(\rho)\rho^n d\rho ) \\
+&= \beta_c \overset{(n)} S I + \beta_h \overset{(n + 1)}S \overset{(1)} I - \frac{1}{D} \overset{(n)} I.
+\end{aligned}
+\end{equation}
+
+\subsection{Basic and effective reproduction numbers}
+
+$R_e$ is the instantaneous rate of new infections per infection, so,
+
+\begin{equation}
+R_e = -\frac{dS}{dt} \frac{D}{I}.
+\end{equation}
+Using the lemma above,
+
+
+\begin{equation}
+\begin{aligned}
+R_e &= (\beta_c S I + \beta_h \overset{(1)}S \overset{(1)} I)\frac{D}{I}\\
+&= D S (\beta_c + \beta_h \frac{\overset{(1)}S}{S} \frac{\overset{(1)}I}{I})
+\end{aligned}
+\end{equation}
+
+Recall that $\overset{(1)}{S} = \int_0^1 \rho S(\rho) d\rho$ and $S = \int_0^1 S(\rho) d\rho$. Therefore, the term $\frac{\overset{(1)}S}{S}$ refers to the mean risk tolerance value in the susceptible population. And similarly, $\frac{\overset{(1)}I}{I}$ is the mean risk tolerance in the infected population. We denote these as $\bar\rho_S$ and $\bar\rho_I$ respectively, so that,
+\begin{equation}
+R_e = D S (\beta_c + \beta_h \bar\rho_S \bar\rho_I).
+\end{equation}
+To find $R_0$ we note that all agents start susceptible, so $N = S$ and  $\bar\rho_S = \bar\rho$. We initialize $\epsilon$ of the population in proportion to $\bar\rho$ so that $\bar\rho_I = \bar\rho$ as well. Then,
+\begin{equation}
+R_0 = D N (\beta_c + \bar\rho^2 \beta_h).
+\end{equation}
+
+\subsection{Mean risk tolerance}
+\label{sec:mean-risk-tolerance}
+
+Recall that $\bar\rho_S = \overset{(1)}{S} / S$. Differentiate using the quotient rule, then substitute expressions from the lemma for $\frac{d}{dt}( \overset{(1)}{S})$ and $\frac{d}{dt}( S )$.
+
+\begin{equation}
+\begin{aligned}
+\frac{d}{dt}\bar\rho_S
+&= \frac{d}{dt} \frac{\overset{(1)}{S}}{S}\\
+&= \frac{\frac{d}{dt} (\overset{(1)}{S}) S - \overset{(1)}{S} \frac{d}{dt}(S)}{S^2}\\
+&= \frac{1}{S}( -\beta_c\overset{(1)}{S} I - \beta_h \overset{(2)}{S}\overset{(1)}{I})
+- \frac{\overset{(1)}{S}}{S^2}(
+-\beta_c S I - \beta_h \overset{(1)}{S} \overset{(1)}{I})\\
+&= -\beta_c \frac{\overset{(1)}{S}}{S} I
+- \beta_h \frac{\overset{(2)}{S}}{S}\overset{(1)}{I}
++ \beta_c \frac{\overset{(1)}{S}}{S}I
++ \beta_h (\frac{\overset{(1)}{S}}{S})^2 \\
+&= 
+- \beta_h \frac{\overset{(2)}{S}}{S}\overset{(1)}{I}
++ \beta_h (\frac{\overset{(1)}{S}}{S})^2 \\
+&= -\beta_h \overset{(1)}{I} (\frac{\overset{(2)}{S}}{S} - (\frac{\overset{(1)}{S}}{S})^2 ).\\
+\end{aligned}
+\end{equation}
+
+Here, notice $\overset{(2)}{S}$ sums $\rho^2$ over $[0, 1]$ and so $\frac{\overset{(2)}{S}}{S}$ we can write as $E[\rho_S^2]$.
+And similarly $\frac{\overset{(1)}{S}}{\bar S}$ = $E[\rho_S]$ so
+
+\begin{equation}
+\frac{ \overset{(2)}{S}}{S} - (\frac{\overset{(1)}{S}}{S})^2
+= E[\rho_S^2] - E[\rho_S]^2.
+\end{equation}
+
+which is the variance of the risk tolerance of the susceptible population
+$Var(\rho_S)$. This leads to
+
+\begin{equation}
+\frac{d}{dt}\bar\rho_S = -\beta_h \overset{(1)}{I} \text{Var}(\rho_s),
+\end{equation}
+
+or
+
+\begin{equation}
+\frac{d}{dt}\bar\rho_S = -\beta_h \overset{(1)}{I} \bar\rho_I \text{Var}(\rho_s).
+\end{equation}
+
+
+Similarly, start with $\bar \rho_I = \overset{(1)}{I} / I$ and differentiate with the quotient rule and then substitute in from the moment equations for $\frac{d}{dt}( \overset{(1)}{S})$ and $\frac{d}{dt} ( \bar I )$.
+
+\begin{equation}
+\begin{aligned}
+\frac{d}{dt}\bar\rho_I
+&= \frac{d}{dt} ( \frac{\overset{(1)}I}{ I} )\\
+&= \frac{\frac{d}{dt} (\overset{(1)}I)  I - \overset{(1)}I \frac{d}{dt}( I)}{ I^2}\\
+&= [(\beta_c \overset{(1)}S  I + \beta_h {\overset{(2)}S} \overset{(1)}I - \frac{1}{D} \overset{(1)}I)  I -
+    \overset{(1)}I (\beta_c  S  I + \beta_h \overset{(1)}S \overset{(1)}I - \frac{1}{D}  I)] /  I^2 \\
+&= [(\beta_c (\overset{(1)}S  I^2 -  S \overset{(1)}I  I)
+    + \beta_h ({\overset{(2)}S} \overset{(1)}I  I - \overset{(1)}S \overset{(1)}I^2)
+    + \frac{1}{D} (\overset{(1)}I  I - \overset{(1)}I  I)] /  I^2. \\
+\end{aligned}
+\end{equation}
+
+Here, remarkably all terms with $D$ cancel out. We continue by dividing through by $ I^2$ while factoring out $ S$. Then we rearrange factors in the $\beta_h$ term.
+
+\begin{equation}
+\begin{aligned}
+&=  S [ \beta_c ((\overset{(1)}{S}/ S) - (\overset{(1)}{I}/ I))
+    + \beta_h ((\overset{(2)}{S} /  S) (\overset{(1)}{I} /  I)
+    - (\overset{(1)}{S} /  S) (\overset{(1)}{I} /  I )^2) ]\\
+&=  S [ \beta_c ((\overset{(1)}{S}/ S) - (\overset{(1)}{I}/ I))
+    + \beta_h (\overset{(1)}{S} /  S) ((\overset{(2)}{S} / \overset{(1)}{S}) (\overset{(1)}{I} /  I)
+    -  (\overset{(1)}{I} /  I )^2) ]\\
+\end{aligned}
+\end{equation}
+
+Next substitute $\overset{(1)}{I} / I = \bar \rho_I$ and $\overset{(1)}{S} / \bar S = \bar \rho_S$
+
+\begin{equation}
+\begin{aligned}
+&= \bar S [ \beta_c (\bar\rho_S - \bar\rho_I)
+    + \beta_h \bar\rho_S ((\overset{(2)}{S} / \overset{(1)}{S}) \bar\rho_I - \bar\rho_I^2) ]\\
+&= \bar S [ \beta_c (\bar\rho_S - \bar\rho_I)
+    + \beta_h \bar\rho_I \bar\rho_S ((\overset{(2)}{S} / \overset{(1)}{S}) - \bar\rho_I) ]\\
+\end{aligned}
+\end{equation}
+
+Finally,
+
+\begin{equation}
+(\overset{(2)}{S} / \overset{(1)}{S}) = \frac{\overset{(2)}{S}/ S}{\overset{(1)}{S} / S} = \frac{E[\rho_S^2]}{\bar\rho_S}
+= \frac{\text{Var}(\rho_S) + E[\rho_S]^2}{\bar\rho_S}
+= \frac{\text{Var}(\rho_S)}{\bar\rho_S} + \frac{\bar\rho_S^2}{\bar\rho_S}
+= \frac{\text{Var}(\rho_S)}{\bar\rho_S} + \bar\rho_S
+\end{equation}
+
+And we have that
+
+\begin{equation}
+\frac{d}{dt}\bar\rho_I =  S \left[
+    \beta_c (\bar\rho_S - \bar\rho_I)
+    + \beta_h \bar\rho_S \bar\rho_I((\bar\rho_S + \frac{\text{Var}(\bar\rho_S)}{\bar\rho_S})
+        - \bar\rho_I))
+\right].
+\end{equation}
+
+
+\section{\DIFdelbegin \DIFdel{Recovery time}\DIFdelend \DIFaddbegin \DIFadd{Model parameters}\DIFaddend }
+\DIFaddbegin 
+
+\subsection{\DIFadd{Determining model parameters for simulations}}
+\label{sec:model-parameters}
+
+\DIFadd{The hotspot SIR model has only the following }\emph{\DIFadd{model parameters}}\DIFadd{: recovery time $D$, population size $N$, infection rates $\beta_c$ and $\beta_h$, and risk tolerance values $\rho_i$ (drawn from distribution $\mathrm{P}$). 
+}
+
+\DIFadd{As discussed in the main text, we set these }\emph{\DIFadd{model parameters}} \DIFadd{for a given simulation by choosing some of the parameters, fixing certain }\emph{\DIFadd{computed quantities}}\DIFadd{, and then allowing $\beta_c$ and $\beta_h$ to vary. Specifically, we follow the proceeding steps.
+}
+
+\begin{itemize}
+
+\item \DIFadd{Choose recovery time $D$. See \DIFaddbegin \DIFadd{section }\DIFaddend \ref{sec:recovery-time} for more details.
+}
+
+\item \DIFadd{Choose population size $N$. This is 1,000 for all figures in the main text.
+}
+
+\item \DIFadd{Choose mean risk tolerance $\bar\rho$ as one of 0.125 (low mean), 0.25
+(medium mean), 0.5 (high mean). Note that }\emph{\DIFadd{low}} \DIFadd{risk tolerance
+}\emph{\DIFadd{mean}} \DIFadd{equates to }\emph{\DIFadd{high}} \DIFadd{risk tolerance }\emph{\DIFadd{concentration}}\DIFadd{.
+}
+
+\item \DIFadd{Choose variance factor one of 2.0 (low variance), 1.0 (medium variance)
+or 0.1 (high variance).
+}
+
+\item \DIFadd{Set the risk tolerance distribution $\mathrm{P}$ as a Beta(A, B) distribution with $A = \text{variance factor}$. For $E[\text{Beta(A, B)}]$ = $\bar\rho$ as given, we must set
+}
+
+\begin{equation}
+    \DIFadd{B = \frac{(\text{variance factor}) (1 - \bar\rho)}{\bar\rho}.
+}\end{equation}
+
+\item \DIFadd{Choose the contribution of hotspot spread $f_h$ (portion of $R_0$ due to spread in hotspots) as 0.25, 0.5, or 0.75 (or 0, for the homogeneous case).
+}
+
+\item \DIFadd{Choose $R_0$. We show values from 0 to 5 for figures in the main text.
+}
+
+\item \DIFadd{For $R_0$ and hotspot spread as chosen, we set infection rates,
+}
+
+\begin{equation}
+    \DIFadd{\beta_c = (1 - f_h) \frac{R_0}{D N},
+}\end{equation}
+
+\DIFadd{and
+}
+
+\begin{equation}
+    \DIFadd{\beta_h = f_h \frac{R_0}{D N \bar\rho^2}.
+}\end{equation}
+\end{itemize}
+
+\DIFadd{This procedure is summarized visually in Table \ref{table:model-parameter-selection}, and numerical values for an example set of $R_0$ are shown in \ref{table:model-parameters}. 
+}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{llc}
+\toprule
+\DIFaddFL{Value }& \DIFaddFL{Description }& \DIFaddFL{Value(s) }\\
+\midrule
+\DIFaddFL{$D$  }&  \DIFaddFL{Recovery time }& \DIFaddFL{$[1, 8]$ }\\
+\DIFaddFL{$N$ }& \DIFaddFL{Population size }& \DIFaddFL{1000 }\\
+\DIFaddFL{$\bar\rho$ }& \DIFaddFL{Risk tolerance mean }&   \DIFaddFL{$\{0.125, 0.25, 0.5\}$ }\\
+\DIFaddFL{A }& \DIFaddFL{Beta distribution parameter }& \DIFaddFL{$\{2.0, 1.0, 0.1\}$ }\\
+\DIFaddFL{B  }& \DIFaddFL{Beta distribution parameter }& \DIFaddFL{$\frac{(A) (1 - \bar\rho)}{\bar\rho}$ }\\
+\DIFaddFL{$\mathrm{P}$ }&   \DIFaddFL{Risk tolerance distribution }& \DIFaddFL{$\text{Beta}(A, B)$ }\\
+\DIFaddFL{$f_h$         }&    \DIFaddFL{Hotspot fraction            }& \DIFaddFL{$\{0, 0.25, 0.5, 0.75\}$ }\\ 
+\DIFaddFL{$R_0$         }&    \DIFaddFL{Basic transmission number   }& \DIFaddFL{$[0.0, 5.0]$ }\\
+\DIFaddFL{$\beta_c$    }&     \DIFaddFL{Community transmission rate }& \DIFaddFL{$\beta_c = (1 - f_h) \frac{R_0}{D N}$ }\\
+\DIFaddFL{$\beta_h$  }&    \DIFaddFL{Hotspot transmission rate   }& \DIFaddFL{$\beta_h = f_h \frac{R_0}{D N \bar\rho^2}$ }\\
+\bottomrule
+\end{tabular}
+
+\caption{\DIFaddFL{Visual summary of the model parameter selection procedure.}}
+\label{table:model-parameter-selection}
+
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+\DIFaddFL{Risk mean $\bar\rho$ }& \DIFaddFL{Risk variance $\text{Var}(\rho)$ }& \DIFaddFL{Beta parameter A }& \DIFaddFL{Beta parameter B }& \DIFaddFL{$R_0$ }& \DIFaddFL{Hotspot fraction }& \DIFaddFL{$\beta_c$ }& \DIFaddFL{$\beta_h$ }\\
+\midrule
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.096 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.128 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{14 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.192 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.096 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.128 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{7 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.192 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.096 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.064 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.128 }\\
+\DIFaddFL{0.125 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.7 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.192 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.024 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{6 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.048 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.024 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{3 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.048 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.024 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.016 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.032 }\\
+\DIFaddFL{0.25 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.3 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.048 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.002 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.006 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{low }& \DIFaddFL{2 }& \DIFaddFL{2 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.012 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.002 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.006 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{medium }& \DIFaddFL{1 }& \DIFaddFL{1 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.012 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{2 }& \DIFaddFL{0.25 }& \DIFaddFL{0.0015 }& \DIFaddFL{0.002 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{2 }& \DIFaddFL{0.5 }& \DIFaddFL{0.001 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{2 }& \DIFaddFL{0.75 }& \DIFaddFL{0.0005 }& \DIFaddFL{0.006 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{4 }& \DIFaddFL{0.25 }& \DIFaddFL{0.003 }& \DIFaddFL{0.004 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{4 }& \DIFaddFL{0.5 }& \DIFaddFL{0.002 }& \DIFaddFL{0.008 }\\
+\DIFaddFL{0.5 }& \DIFaddFL{high }& \DIFaddFL{0.1 }& \DIFaddFL{0.1 }& \DIFaddFL{4 }& \DIFaddFL{0.75 }& \DIFaddFL{0.001 }& \DIFaddFL{0.012 }\\
+\bottomrule
+\end{tabular}
+\caption{\DIFaddFL{Model parameters and computed quantities shown for an example subset of $R_0$ values.}}
+\label{table:model-parameters}
+\end{table}
+
+
+\subsection{\DIFadd{Recovery time}}
+\DIFaddend \label{sec:recovery-time}
+
+% What are the implications of varying the choice of $D$?
+
+
+We vary recovery time $D$ to observe the affects on our model results by adjusting $\beta_h$ and $\beta_c$ such that we keep $R_0$ unchanged (via equation $R_0 = D(\bar\rho^2 \beta_h + \beta_c) N$  – see \DIFdelbegin \DIFdel{Materials and Methods in the main text}\DIFdelend \DIFaddbegin \DIFadd{section \ref{sec:model-parameters}}\DIFaddend ). 
+
+We generally do not consider $D < 1$. \footnote{If $D < 1$ then multiple disease generations can play out before there's a change in which people are gathered at the hot spot, and in the limiting case $D << 1$ the disease outbreak occurs on a fully static weighted network. In small $D$ scenarios, the risk tolerance distribution across the population matters less than the \textit{realization} of risk taking that occurred in a particular simulation or scenario and therefore our hotspot model is of limited utility.}
+
+\DIFaddbegin \DIFadd{To keep $R_0$ fixed while increasing $D$, we proportionately decrease individual infection rates, and the outbreak evolves much more slowly in overall terms. However, this effect is obvious and somewhat trivial, so to make more meaningful comparisons we consider how varying $D$ changes the dynamics and timing of outbreaks }\emph{\DIFadd{relative to a timescale normalized to $D$}}\DIFadd{.
+}
+
+
+
+\DIFaddend We find that $D$ has no significant effect the peak and final number of infections during an outbreak (see Fig. \ref{fig:outbreak-size-D-comparison} and \ref{fig:outbreak-extent-D-comparison}). Primarily we see a smoothing of the resulting curves as $D$ increases – due to removal of the artifact of the periodicity. Similarly, epidemic curves \textit{when the timescale is normalized with respect to $D$} are unaffected. We conclude that increasing $D$ pushes the agent-based model towards the more smooth integrodifferential equation system model.
+
+Consistent with this interpretation, we find that increasing $D$ (while keeping $R_0$ unchanged) slightly decreases the probability of disease extinction (see: Fig. \ref{fig:outbreak-probability-D-comparison}).  This is to be expected: as we increase $D$, the expected number of secondary infections generated by the first infected individual ($R_0$) remains the same, but the variance of the number of secondary infections decreases slightly, while remaining higher than in the homogeneous case.
+
+
+% \subsection*{Subhead}
+% Type or paste text here. This should be additional explanatory text such as an extended technical description of results, full details of mathematical models, etc.   
+
+% \section*{Heading}
+% \subsection*{Subhead}
+% Type or paste text here. You may break this section up into subheads as needed (e.g., one section on ``Materials'' and one on ``Methods'').
+
+% \subsection*{Materials}
+% Add a materials subsection if you need to.
+
+% \subsection*{Methods}
+% Add a methods subsection if you need to.
+
+
+%%% Each figure should be on its own page
+\DIFaddbegin 
+
+\DIFaddend \begin{figure}
+    \centering
+    \DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figureS1.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{figure-S1.pdf}
+    \DIFaddendFL \caption{\DIFdelbeginFL \textbf{\DIFdelFL{Extended outbreak probabilities}}%DIFAUXCMD
+\DIFdelFL{. On outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). }\DIFdelendFL \DIFaddbeginFL \textbf{\DIFaddFL{Effects of risk tolerance distribution on epidemic peak, final size and timing.}} \DIFaddendFL Colored lines show \DIFaddbeginFL \DIFaddFL{average }\DIFaddendFL outbreak \DIFdelbeginFL \DIFdelFL{probability across 1}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{peak size (Top)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{final size (Middle)}\DIFaddendFL , \DIFdelbeginFL \DIFdelFL{different columns }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{and duration (Bottom). Columns }\DIFaddendFL show \DIFdelbeginFL \DIFdelFL{varying contributions }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{different proportions }\DIFaddendFL of hotspot \DIFdelbeginFL \DIFdelFL{spread to $R_0$}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{contribution; in the leftmost column hotspot fraction of 0 shows the homogeneous model}\DIFaddendFL .\DIFdelbeginFL \DIFdelFL{Rows show results for increasing disease length times $D$.}\DIFdelendFL }
+    \DIFaddbeginFL \label{fig:figure3-undiffed}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+
+    \includegraphics[width=\textwidth]{figure-S2.pdf}
+    \caption{\textbf{\DIFaddFL{Effects of risk tolerance distribution on epidemic curves - extended.}} \DIFaddFL{Main text Figure 4 is replicated for each of the 9 scenarios shown in Figure 1B. In each pane, the top panels show $R_t$ in the hotspot model (colored lines) rises contrasted with the homogeneous model (black solid lines). Middle and bottom panels show how this affects the peak and total number of infections respectively.}}
+    \label{fig:figure4-all-scenarios}
+\end{figure}
+
+%DIF > %% D comparisons
+%DIF >  S1 - outbreak probability
+%DIF >  S2 - peak size
+%DIF >  S3 - extent
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{figure-S3.pdf}
+\caption{\textbf{\DIFaddFL{Outbreak probabilities - extended.}} \DIFaddFL{On outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). Colored lines show outbreak probability across 1,000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions, different columns show varying contributions of hotspot spread to $R_0$. Rows show results for increasing disease length times $D$.}}
+\DIFaddendFL \label{fig:outbreak-probability-D-comparison}
+\end{figure}
+
+\begin{figure}
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figureS2.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{figure-S4.pdf}
+\DIFaddendFL \caption{\DIFdelbeginFL \textbf{\DIFdelFL{Extended peak outbreak sizes}}%DIFAUXCMD
+\DIFdelFL{.
+ }\DIFdelendFL \DIFaddbeginFL \textbf{\DIFaddFL{Peak outbreak sizes - extended.}}
+ \DIFaddendFL Colored lines show average epidemic size minus the peak predicted by a homogeneous model with the same $R_0$. ``Peak'' is the maximum number of infected agents at any given time during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected).
+ Rows show results for increasing disease length times $D$.}
+\label{fig:outbreak-size-D-comparison}
+\end{figure}
+
+
+\begin{figure}
+\centering
+\DIFdelbeginFL %DIFDELCMD < \includegraphics[width=\textwidth]{figureS3.pdf}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \includegraphics[width=\textwidth]{figure-S5.pdf}
+\DIFaddendFL \caption{\DIFdelbeginFL \textbf{\DIFdelFL{Extended outbreak extents}}%DIFAUXCMD
+\DIFdelFL{.
+}\DIFdelendFL \DIFaddbeginFL \textbf{\DIFaddFL{Outbreak extents - extended.}}
+\DIFaddendFL Colored lines show average final size minus the final size predicted by a homogeneous model with the same $R_0$. ``Final size'' is the total number of agents experiencing infection during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected).
+Rows show results for increasing disease length times $D$.}
+\label{fig:outbreak-extent-D-comparison}
+\DIFaddbeginFL \end{figure}
+
+%DIF > % Expanded risk means
+
+
+
+\begin{figure}
+    \centering
+\includegraphics[width=\textwidth]{figure-S6.pdf}
+    \caption{\textbf{\DIFaddFL{Outbreak probability - extended.}} \DIFaddFL{Colored lines show outbreak probability (at least 5\% of individuals infected) across 1,000 trials in the agent-based model. Here we consider a wider range of risk tolerance distributions than the same figure in the main text.}}
+    \label{fig:figure2-risk-means}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{figure-S7.pdf}
+    \caption{\textbf{\DIFaddFL{Outbreak peak, extent and timing - extended.}} \DIFaddFL{Colored lines show average peak size minus the peak size predicted by a homogeneous model with the same $R_0$ (Top), average final size minus the final size predicted by a homogeneous model (Middle), and average outbreak duration minus the outbreak duration predicted by the homogeneous model (Bottom). Here we consider a wider range of risk tolerance distributions than the same figure in the main text.}}
+    \label{fig:figure3-risk-means}
+\DIFaddendFL \end{figure}
+
+
+%%% Add this line AFTER all your figures and tables
+\FloatBarrier
+
+
+\end{document}

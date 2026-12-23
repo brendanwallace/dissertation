@@ -1,0 +1,93 @@
+\documentclass[12pt]{report}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{longtable,booktabs,array}
+\usepackage{lineno}
+\linenumbers
+\usepackage[backend=biber, style=draft]{biblatex}
+\addbibresource{c1/refs.bib}
+\addbibresource{c2/refs.bib}
+\addbibresource{c3/refs.bib}
+
+\doublespacing
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\begin{singlespace}
+\phantom{.}  %necessary to add space on top before the title
+\vspace{3cm}
+{\Large \bf Visitation patterns in animal \& human mobility: applications, theory \& modeling}
+
+Brendan Wallace
+
+\par
+
+Doctor of Philosophy
+
+\par
+
+2027
+
+\par
+
+Committee:\\
+Andrew Berdahl\\
+Dobromir Dimitrov\\
+René Just\\
+Briana Abrahms\\
+
+\par
+
+Center for Quantitative Sciences\\
+University of Washington\\
+
+\end{singlespace}
+\end{center}
+\end{titlepage}
+
+% Copyright page
+\begin{centering}
+©Copyright 2027\\
+Brendan Wallace\\
+\end{centering}
+
+\pagebreak
+
+
+\include{abstract}
+
+% TODO -- write an abstract.
+
+
+\pagebreak
+
+% \maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\chapter{Hotspot model shows how location-based superspreading accelerates and reshapes epidemics}
+\input{c1/main}
+\input{c1/supplement}
+
+\chapter{Trail systems self-organize through individual route optimization}
+\input{c2/main}
+
+\chapter{Scales of animal mobility}
+\input{c3/main}
+\input{c3/supplement1}
+\input{c3/supplement2}
+
+
+\printbibliography
+\addcontentsline{toc}{chapter}{Bibliography}
+
+\end{document}

@@ -1,0 +1,633 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\abx@aux@refcontext{debug/global//global/global/global}
+\providecommand \oddpage@label [2]{}
+\@input{abstract.aux}
+\@writefile{toc}{\contentsline {chapter}{\numberline {1}Hotspot model shows how location-based superspreading accelerates and reshapes epidemics}{5}{chapter.1}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {1.1}Abstract}{5}{section.1.1}\protected@file@percent }
+\abx@aux@cite{0}{lloydsmith2005superspreading}
+\abx@aux@segm{0}{0}{lloydsmith2005superspreading}
+\abx@aux@cite{0}{galvani2005dimensions}
+\abx@aux@segm{0}{0}{galvani2005dimensions}
+\abx@aux@cite{0}{james2006eventbased}
+\abx@aux@segm{0}{0}{james2006eventbased}
+\abx@aux@cite{0}{lewis2021superspreading}
+\abx@aux@segm{0}{0}{lewis2021superspreading}
+\abx@aux@cite{0}{wong2020evidence}
+\abx@aux@segm{0}{0}{wong2020evidence}
+\abx@aux@cite{0}{althouse2020}
+\abx@aux@segm{0}{0}{althouse2020}
+\abx@aux@cite{0}{wang2021airborne}
+\abx@aux@segm{0}{0}{wang2021airborne}
+\abx@aux@cite{0}{to2020temporal}
+\abx@aux@segm{0}{0}{to2020temporal}
+\abx@aux@cite{0}{kerr2021covasim}
+\abx@aux@segm{0}{0}{kerr2021covasim}
+\abx@aux@cite{0}{fabreau2022vaccines}
+\abx@aux@segm{0}{0}{fabreau2022vaccines}
+\abx@aux@cite{0}{sims2021prisons}
+\abx@aux@segm{0}{0}{sims2021prisons}
+\abx@aux@cite{0}{dykgraaf2021protecting}
+\abx@aux@segm{0}{0}{dykgraaf2021protecting}
+\abx@aux@cite{0}{stadnytskyi2021breathing}
+\abx@aux@segm{0}{0}{stadnytskyi2021breathing}
+\abx@aux@cite{0}{leclerc2020settings}
+\abx@aux@segm{0}{0}{leclerc2020settings}
+\@writefile{toc}{\contentsline {section}{\numberline {1.2}Introduction}{6}{section.1.2}\protected@file@percent }
+\abx@aux@cite{0}{zhang2020changes}
+\abx@aux@segm{0}{0}{zhang2020changes}
+\abx@aux@cite{0}{lee2020modeling}
+\abx@aux@segm{0}{0}{lee2020modeling}
+\abx@aux@cite{0}{grossmann2021heterogeneity}
+\abx@aux@segm{0}{0}{grossmann2021heterogeneity}
+\abx@aux@cite{0}{hethcote1994thousand}
+\abx@aux@segm{0}{0}{hethcote1994thousand}
+\abx@aux@cite{0}{kollepara2024ethical}
+\abx@aux@segm{0}{0}{kollepara2024ethical}
+\abx@aux@cite{0}{allard2009heterogeneous}
+\abx@aux@segm{0}{0}{allard2009heterogeneous}
+\abx@aux@cite{0}{kamp2013epidemic}
+\abx@aux@segm{0}{0}{kamp2013epidemic}
+\abx@aux@cite{0}{stonge2024nonlinear}
+\abx@aux@segm{0}{0}{stonge2024nonlinear}
+\abx@aux@cite{0}{eubank2004modelling}
+\abx@aux@segm{0}{0}{eubank2004modelling}
+\abx@aux@cite{0}{chang2020mobility}
+\abx@aux@segm{0}{0}{chang2020mobility}
+\abx@aux@cite{0}{stonge2021universal}
+\abx@aux@segm{0}{0}{stonge2021universal}
+\abx@aux@cite{0}{aureli2008fission}
+\abx@aux@segm{0}{0}{aureli2008fission}
+\abx@aux@cite{0}{couzin2009fission}
+\abx@aux@segm{0}{0}{couzin2009fission}
+\abx@aux@cite{0}{sigaud2017collective}
+\abx@aux@segm{0}{0}{sigaud2017collective}
+\abx@aux@cite{0}{eubank2004modelling}
+\abx@aux@segm{0}{0}{eubank2004modelling}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.1}{\ignorespaces \textbf  {Hotspot model.} (A) The model assigns each individual a fixed risk tolerance value between 0 and 1. Each day, individuals visit the hotspot with probability equal to their risk tolerance. Infected agents in the hotspot spread the disease with high transmission rate to susceptible agents in the hotspot. At the same time, all infected agents spread the disease to all susceptible agents with low transmission rate. Infected agents eventually recover and cannot be infected again, and the simulation ends when no agents are infected. (B) We consider different risk tolerance distributions for the population using beta distributions with low, medium and high mean; and low, medium and high variance. See supplement for more details.}}{8}{figure.1.1}\protected@file@percent }
+\newlabel{fig:hotspot-model}{{1.1}{8}{\textbf {Hotspot model.} (A) The model assigns each individual a fixed risk tolerance value between 0 and 1. Each day, individuals visit the hotspot with probability equal to their risk tolerance. Infected agents in the hotspot spread the disease with high transmission rate to susceptible agents in the hotspot. At the same time, all infected agents spread the disease to all susceptible agents with low transmission rate. Infected agents eventually recover and cannot be infected again, and the simulation ends when no agents are infected. (B) We consider different risk tolerance distributions for the population using beta distributions with low, medium and high mean; and low, medium and high variance. See supplement for more details}{figure.1.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.1}Agent-based hotspot SIR model}{9}{subsection.1.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1.2}{\ignorespaces {\bf  {Outbreak probability}}. We say that an outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). (Top) Colored lines show outbreak probability across 1,000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions; different columns show varying contributions of hotspot spread to $R_0$; insets show outbreak probability for low $R_0$. (Bottom) Agent-based probabilities are now shown faded, with theoretical outbreak probabilities overlaid in solid lines, showing excellent agreement for $R_0$ above 1 but an underestimate of outbreak probability for $R_0$ below 1.}}{10}{figure.1.2}\protected@file@percent }
+\newlabel{fig:outbreak-probability}{{1.2}{10}{{\bf {Outbreak probability}}. We say that an outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). (Top) Colored lines show outbreak probability across 1,000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions; different columns show varying contributions of hotspot spread to $R_0$; insets show outbreak probability for low $R_0$. (Bottom) Agent-based probabilities are now shown faded, with theoretical outbreak probabilities overlaid in solid lines, showing excellent agreement for $R_0$ above 1 but an underestimate of outbreak probability for $R_0$ below 1}{figure.1.2}{}}
+\abx@aux@cite{0}{galvani2005dimensions}
+\abx@aux@segm{0}{0}{galvani2005dimensions}
+\abx@aux@cite{0}{james2006eventbased}
+\abx@aux@segm{0}{0}{james2006eventbased}
+\@writefile{lot}{\contentsline {table}{\numberline {1.1}{\ignorespaces Parameter values, variables, and quantities used in simulations.}}{11}{table.1.1}\protected@file@percent }
+\newlabel{tab:hotspot-parameters}{{1.1}{11}{Parameter values, variables, and quantities used in simulations}{table.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.3}Results}{11}{section.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.1}Large outbreaks are less likely with hotspot spread}{11}{subsection.1.3.1}\protected@file@percent }
+\abx@aux@cite{0}{galvani2005dimensions}
+\abx@aux@segm{0}{0}{galvani2005dimensions}
+\abx@aux@cite{0}{james2006eventbased}
+\abx@aux@segm{0}{0}{james2006eventbased}
+\abx@aux@cite{0}{allard2017asymmetric}
+\abx@aux@segm{0}{0}{allard2017asymmetric}
+\abx@aux@cite{0}{allard2017risk}
+\abx@aux@segm{0}{0}{allard2017risk}
+\abx@aux@cite{0}{li2011failure}
+\abx@aux@segm{0}{0}{li2011failure}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.2}Outbreak probability driven by first-order factors: $R_0$ and mean risk-tolerance $\bar  \rho $}{12}{subsection.1.3.2}\protected@file@percent }
+\newlabel{eq:extinction-probability}{{1.1}{12}{Outbreak probability driven by first-order factors: $R_0$ and mean risk-tolerance $\bar \rho $}{equation.1.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.3}{\ignorespaces \textbf  {Effects of risk tolerance distribution on epidemic peak size, final size and timing.} (Top) Average peak size minus the peak size predicted by a homogeneous model with the same $R_0$. (Middle) Average final size minus the final size predicted by a homogeneous model with the same $R_0$. (Bottom) Average outbreak duration timing minus outbreak duration predicted by a homogeneous model with the same $R_0$. Peak size is the maximum number of infected agents at any given time during a simulation, final size is the total number of agents experiencing infection during a simulation, and outbreak duration is the time between the start of an outbreak (when at least 5\% of the population is first infected) until the end of the outbreak (when the infected population first drops back below 5\%), with time measured in recovery periods $D$. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). See Fig. S1 for peak size, final size and timing shown without the corresponding homogeneous values subtracted, and Figs. S3-S7 for extended versions of this one.}}{13}{figure.1.3}\protected@file@percent }
+\newlabel{fig:epidemic-size}{{1.3}{13}{\textbf {Effects of risk tolerance distribution on epidemic peak size, final size and timing.} (Top) Average peak size minus the peak size predicted by a homogeneous model with the same $R_0$. (Middle) Average final size minus the final size predicted by a homogeneous model with the same $R_0$. (Bottom) Average outbreak duration timing minus outbreak duration predicted by a homogeneous model with the same $R_0$. Peak size is the maximum number of infected agents at any given time during a simulation, final size is the total number of agents experiencing infection during a simulation, and outbreak duration is the time between the start of an outbreak (when at least 5\% of the population is first infected) until the end of the outbreak (when the infected population first drops back below 5\%), with time measured in recovery periods $D$. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). See Fig. S1 for peak size, final size and timing shown without the corresponding homogeneous values subtracted, and Figs. S3-S7 for extended versions of this one}{figure.1.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.3}Hotspot spread increases outbreak sizes for small $R_0$ but decreases them for large $R_0$}{14}{subsection.1.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.4}Outbreak dynamics are driven by rise and fall of effective transmission rate}{14}{subsection.1.3.4}\protected@file@percent }
+\newlabel{eq:R_e}{{1.3}{15}{Outbreak dynamics are driven by rise and fall of effective transmission rate}{equation.1.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.5}Variance of risk tolerance distribution increases the pace of outbreak dynamics}{16}{subsection.1.3.5}\protected@file@percent }
+\abx@aux@cite{0}{Vickerman2010}
+\abx@aux@segm{0}{0}{Vickerman2010}
+\abx@aux@cite{0}{Dimitrov2012}
+\abx@aux@segm{0}{0}{Dimitrov2012}
+\abx@aux@cite{0}{Goodreau2014}
+\abx@aux@segm{0}{0}{Goodreau2014}
+\abx@aux@cite{0}{Montigny2018}
+\abx@aux@segm{0}{0}{Montigny2018}
+\abx@aux@cite{0}{Johnson2019}
+\abx@aux@segm{0}{0}{Johnson2019}
+\abx@aux@cite{0}{Adamson2019}
+\abx@aux@segm{0}{0}{Adamson2019}
+\abx@aux@cite{0}{Dimitrov2019}
+\abx@aux@segm{0}{0}{Dimitrov2019}
+\abx@aux@cite{0}{Stansfield2023}
+\abx@aux@segm{0}{0}{Stansfield2023}
+\abx@aux@cite{0}{Swan2021}
+\abx@aux@segm{0}{0}{Swan2021}
+\abx@aux@cite{0}{Bracis2021}
+\abx@aux@segm{0}{0}{Bracis2021}
+\abx@aux@cite{0}{Matrajt2021}
+\abx@aux@segm{0}{0}{Matrajt2021}
+\abx@aux@cite{0}{Hong2022}
+\abx@aux@segm{0}{0}{Hong2022}
+\abx@aux@cite{0}{Aruffo2022}
+\abx@aux@segm{0}{0}{Aruffo2022}
+\abx@aux@cite{0}{Lemaitre2022}
+\abx@aux@segm{0}{0}{Lemaitre2022}
+\abx@aux@cite{0}{Kot2020}
+\abx@aux@segm{0}{0}{Kot2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3.6}Disease recovery time has minimal effect on outbreak dynamics}{17}{subsection.1.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.4}Discussion}{17}{section.1.4}\protected@file@percent }
+\abx@aux@cite{0}{lloydsmith2005superspreading}
+\abx@aux@segm{0}{0}{lloydsmith2005superspreading}
+\abx@aux@cite{0}{hebert2020beyond}
+\abx@aux@segm{0}{0}{hebert2020beyond}
+\abx@aux@cite{0}{meyers2007contact}
+\abx@aux@segm{0}{0}{meyers2007contact}
+\abx@aux@cite{0}{allard2023role}
+\abx@aux@segm{0}{0}{allard2023role}
+\abx@aux@cite{0}{scarpino2016effect}
+\abx@aux@segm{0}{0}{scarpino2016effect}
+\abx@aux@cite{0}{scarpino2016effect}
+\abx@aux@segm{0}{0}{scarpino2016effect}
+\abx@aux@cite{0}{hebert2020macroscopic}
+\abx@aux@segm{0}{0}{hebert2020macroscopic}
+\abx@aux@cite{0}{gardner2021contact}
+\abx@aux@segm{0}{0}{gardner2021contact}
+\abx@aux@cite{0}{hebert2020beyond}
+\abx@aux@segm{0}{0}{hebert2020beyond}
+\abx@aux@cite{0}{schlapfer2021universal}
+\abx@aux@segm{0}{0}{schlapfer2021universal}
+\@writefile{toc}{\contentsline {section}{\numberline {1.5}Methods}{21}{section.1.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Basic and Effective Reproduction Number}{21}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5.1}Model Parameters}{21}{subsection.1.5.1}\protected@file@percent }
+\newlabel{eq:f_h}{{1.8}{22}{Model Parameters}{equation.1.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5.2}Other Models}{22}{subsection.1.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.5.3}Data availability}{23}{subsection.1.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.6}Supplementary Text}{23}{section.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6.1}Branching process model \& disease extinction}{23}{subsection.1.6.1}\protected@file@percent }
+\newlabel{sec:branching-process-model}{{1.6.1}{23}{Branching process model \& disease extinction}{subsection.1.6.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Homogeneous case}{24}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Hotspot case}{25}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6.2}Integrodifferential equations model}{26}{subsection.1.6.2}\protected@file@percent }
+\newlabel{sec:integrodifferential}{{1.6.2}{26}{Integrodifferential equations model}{subsection.1.6.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Model derivation and introduction}{26}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Moment relation Lemma}{29}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Basic and effective reproduction numbers}{30}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Mean risk tolerance}{30}{section*.8}\protected@file@percent }
+\newlabel{sec:mean-risk-tolerance}{{1.6.2}{30}{Mean risk tolerance}{section*.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.6.3}Model parameters}{33}{subsection.1.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Determining model parameters for simulations}{33}{section*.9}\protected@file@percent }
+\newlabel{sec:model-parameters}{{1.6.3}{33}{Determining model parameters for simulations}{section*.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1.2}{\ignorespaces Visual summary of the model parameter selection procedure.}}{34}{table.1.2}\protected@file@percent }
+\newlabel{table:model-parameter-selection}{{1.2}{34}{Visual summary of the model parameter selection procedure}{table.1.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Recovery time}{34}{section*.10}\protected@file@percent }
+\newlabel{sec:recovery-time}{{1.6.3}{34}{Recovery time}{section*.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1.3}{\ignorespaces Model parameters and computed quantities shown for an example subset of $R_0$ values.}}{35}{table.1.3}\protected@file@percent }
+\newlabel{table:model-parameters}{{1.3}{35}{Model parameters and computed quantities shown for an example subset of $R_0$ values}{table.1.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.4}{\ignorespaces \textbf  {Effects of risk tolerance distribution on epidemic curves.} Top panels show how $R_t$ in the hotspot model (purple dotted lines) rises and falls sharply, contrasted with the homogeneous model (black solid lines) in which $R_t$ declines monotonically. Middle and bottom panels show how this affects the peak and total number of infections respectively. Time is measured in recovery periods, $D$. From left to right, with hotspot dynamics: low $R_0$ diseases peak higher and affect more people compared to homogeneous spread; medium $R_0$ diseases peak higher but affect fewer people; and high $R_0$ diseases peak lower and affect fewer people. Figures made with scenario of risk tolerance mean of 0.25, “high” risk tolerance distribution variance and 0.5 fraction of hotspot spread (middle right panel in figure 1 B, purple dotted lines in the center column in figures 2 and 3). An extended version of this figure is available in Fig. S2.}}{37}{figure.1.4}\protected@file@percent }
+\newlabel{fig:epidemic-curves}{{1.4}{37}{\textbf {Effects of risk tolerance distribution on epidemic curves.} Top panels show how $R_t$ in the hotspot model (purple dotted lines) rises and falls sharply, contrasted with the homogeneous model (black solid lines) in which $R_t$ declines monotonically. Middle and bottom panels show how this affects the peak and total number of infections respectively. Time is measured in recovery periods, $D$. From left to right, with hotspot dynamics: low $R_0$ diseases peak higher and affect more people compared to homogeneous spread; medium $R_0$ diseases peak higher but affect fewer people; and high $R_0$ diseases peak lower and affect fewer people. Figures made with scenario of risk tolerance mean of 0.25, “high” risk tolerance distribution variance and 0.5 fraction of hotspot spread (middle right panel in figure 1 B, purple dotted lines in the center column in figures 2 and 3). An extended version of this figure is available in Fig. S2}{figure.1.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.5}{\ignorespaces \textbf  {Effects of risk tolerance distribution on epidemic peak, final size and timing.} Colored lines show average outbreak peak size (Top), final size (Middle), and duration (Bottom). Columns show different proportions of hotspot contribution; in the leftmost column hotspot fraction of 0 shows the homogeneous model.}}{38}{figure.1.5}\protected@file@percent }
+\newlabel{fig:figure3-undiffed}{{1.5}{38}{\textbf {Effects of risk tolerance distribution on epidemic peak, final size and timing.} Colored lines show average outbreak peak size (Top), final size (Middle), and duration (Bottom). Columns show different proportions of hotspot contribution; in the leftmost column hotspot fraction of 0 shows the homogeneous model}{figure.1.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.6}{\ignorespaces \textbf  {Effects of risk tolerance distribution on epidemic curves - extended.} Main text Figure 4 is replicated for each of the 9 scenarios shown in Fig. 1B. In each pane, the top panels show $R_t$ in the hotspot model (colored lines) rises contrasted with the homogeneous model (black solid lines). Middle and bottom panels show how this affects the peak and total number of infections respectively.}}{39}{figure.1.6}\protected@file@percent }
+\newlabel{fig:figure4-all-scenarios}{{1.6}{39}{\textbf {Effects of risk tolerance distribution on epidemic curves - extended.} Main text Figure 4 is replicated for each of the 9 scenarios shown in Fig. 1B. In each pane, the top panels show $R_t$ in the hotspot model (colored lines) rises contrasted with the homogeneous model (black solid lines). Middle and bottom panels show how this affects the peak and total number of infections respectively}{figure.1.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.7}{\ignorespaces \textbf  {Outbreak probabilities - extended.} On outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). Colored lines show outbreak probability across 1,000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions, different columns show varying contributions of hotspot spread to $R_0$. Rows show results for increasing disease length times $D$.}}{40}{figure.1.7}\protected@file@percent }
+\newlabel{fig:outbreak-probability-D-comparison}{{1.7}{40}{\textbf {Outbreak probabilities - extended.} On outbreak has occurred if at least 5\% of individuals were infected over the course of a simulation. In a homogeneous model, the probability of this occurring increases sharply as a function of $R_0$ (black lines). Colored lines show outbreak probability across 1,000 trials in the agent-based model as a function of $R_0$ for 9 different risk tolerance distributions, different columns show varying contributions of hotspot spread to $R_0$. Rows show results for increasing disease length times $D$}{figure.1.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.8}{\ignorespaces \textbf  {Peak outbreak sizes - extended.} Colored lines show average epidemic size minus the peak predicted by a homogeneous model with the same $R_0$. ``Peak'' is the maximum number of infected agents at any given time during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). Rows show results for increasing disease length times $D$.}}{41}{figure.1.8}\protected@file@percent }
+\newlabel{fig:outbreak-size-D-comparison}{{1.8}{41}{\textbf {Peak outbreak sizes - extended.} Colored lines show average epidemic size minus the peak predicted by a homogeneous model with the same $R_0$. ``Peak'' is the maximum number of infected agents at any given time during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). Rows show results for increasing disease length times $D$}{figure.1.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.9}{\ignorespaces \textbf  {Outbreak extents - extended.} Colored lines show average final size minus the final size predicted by a homogeneous model with the same $R_0$. ``Final size'' is the total number of agents experiencing infection during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). Rows show results for increasing disease length times $D$.}}{42}{figure.1.9}\protected@file@percent }
+\newlabel{fig:outbreak-extent-D-comparison}{{1.9}{42}{\textbf {Outbreak extents - extended.} Colored lines show average final size minus the final size predicted by a homogeneous model with the same $R_0$. ``Final size'' is the total number of agents experiencing infection during a simulation. We limit to simulations in which an outbreak occurred (at least 5\% of the population was infected). Rows show results for increasing disease length times $D$}{figure.1.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.10}{\ignorespaces \textbf  {Outbreak probability - extended.} Colored lines show outbreak probability (at least 5\% of individuals infected) across 1,000 trials in the agent-based model. Here we consider a wider range of risk tolerance distributions than the same figure in the main text.}}{43}{figure.1.10}\protected@file@percent }
+\newlabel{fig:figure2-risk-means}{{1.10}{43}{\textbf {Outbreak probability - extended.} Colored lines show outbreak probability (at least 5\% of individuals infected) across 1,000 trials in the agent-based model. Here we consider a wider range of risk tolerance distributions than the same figure in the main text}{figure.1.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1.11}{\ignorespaces \textbf  {Outbreak peak, extent and timing - extended.} Colored lines show average peak size minus the peak size predicted by a homogeneous model with the same $R_0$ (Top), average final size minus the final size predicted by a homogeneous model (Middle), and average outbreak duration minus the outbreak duration predicted by the homogeneous model (Bottom). Here we consider a wider range of risk tolerance distributions than the same figure in the main text.}}{44}{figure.1.11}\protected@file@percent }
+\newlabel{fig:figure3-risk-means}{{1.11}{44}{\textbf {Outbreak peak, extent and timing - extended.} Colored lines show average peak size minus the peak size predicted by a homogeneous model with the same $R_0$ (Top), average final size minus the final size predicted by a homogeneous model (Middle), and average outbreak duration minus the outbreak duration predicted by the homogeneous model (Bottom). Here we consider a wider range of risk tolerance distributions than the same figure in the main text}{figure.1.11}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {2}Trail systems self-organize through individual route optimization}{45}{chapter.2}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}Abstract}{45}{section.2.1}\protected@file@percent }
+\abx@aux@cite{0}{bramley_desire_2018}
+\abx@aux@segm{0}{0}{bramley_desire_2018}
+\abx@aux@cite{0}{coutts_exploratory_2019}
+\abx@aux@segm{0}{0}{coutts_exploratory_2019}
+\abx@aux@cite{0}{macfarlane_old_2012}
+\abx@aux@segm{0}{0}{macfarlane_old_2012}
+\abx@aux@cite{0}{scheer_desire_nodate}
+\abx@aux@segm{0}{0}{scheer_desire_nodate}
+\abx@aux@cite{0}{couzin_self-organization_2003}
+\abx@aux@segm{0}{0}{couzin_self-organization_2003}
+\abx@aux@cite{0}{gable_wolves_2023}
+\abx@aux@segm{0}{0}{gable_wolves_2023}
+\abx@aux@cite{0}{newmark_high-use_2012}
+\abx@aux@segm{0}{0}{newmark_high-use_2012}
+\abx@aux@cite{0}{perna_animal_2014}
+\abx@aux@segm{0}{0}{perna_animal_2014}
+\abx@aux@cite{0}{schwaida_long-distance_2025}
+\abx@aux@segm{0}{0}{schwaida_long-distance_2025}
+\abx@aux@cite{0}{ganskopp_least-effort_2000}
+\abx@aux@segm{0}{0}{ganskopp_least-effort_2000}
+\abx@aux@cite{0}{jin_goat_2019}
+\abx@aux@segm{0}{0}{jin_goat_2019}
+\abx@aux@cite{0}{valderrama-zafra_assessing_2025}
+\abx@aux@segm{0}{0}{valderrama-zafra_assessing_2025}
+\abx@aux@cite{0}{lewis_human_2021}
+\abx@aux@segm{0}{0}{lewis_human_2021}
+\abx@aux@cite{0}{buhl_shape_2009}
+\abx@aux@segm{0}{0}{buhl_shape_2009}
+\abx@aux@cite{0}{buhl_growth_2006}
+\abx@aux@segm{0}{0}{buhl_growth_2006}
+\abx@aux@cite{0}{deneubourg_blind_1989}
+\abx@aux@segm{0}{0}{deneubourg_blind_1989}
+\abx@aux@cite{0}{dorigo_ant_2000}
+\abx@aux@segm{0}{0}{dorigo_ant_2000}
+\abx@aux@cite{0}{goss_self-organized_1989}
+\abx@aux@segm{0}{0}{goss_self-organized_1989}
+\abx@aux@cite{0}{blake_fruit_2004}
+\abx@aux@segm{0}{0}{blake_fruit_2004}
+\abx@aux@cite{0}{pinter-wollman_impact_2017}
+\abx@aux@segm{0}{0}{pinter-wollman_impact_2017}
+\abx@aux@cite{0}{arganda_common_2012}
+\abx@aux@segm{0}{0}{arganda_common_2012}
+\abx@aux@cite{0}{berdahl_collective_2018}
+\abx@aux@segm{0}{0}{berdahl_collective_2018}
+\abx@aux@cite{0}{miller_both_2013}
+\abx@aux@segm{0}{0}{miller_both_2013}
+\abx@aux@cite{0}{di_fiore_route-based_2007}
+\abx@aux@segm{0}{0}{di_fiore_route-based_2007}
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Introduction}{46}{section.2.2}\protected@file@percent }
+\abx@aux@cite{0}{gable_wolves_2023}
+\abx@aux@segm{0}{0}{gable_wolves_2023}
+\abx@aux@cite{0}{lewis_human_2021}
+\abx@aux@segm{0}{0}{lewis_human_2021}
+\abx@aux@cite{0}{tattersall_boreal_2020}
+\abx@aux@segm{0}{0}{tattersall_boreal_2020}
+\abx@aux@cite{0}{dipple_general_2014}
+\abx@aux@segm{0}{0}{dipple_general_2014}
+\abx@aux@cite{0}{edelstein-keshet_simple_1994}
+\abx@aux@segm{0}{0}{edelstein-keshet_simple_1994}
+\abx@aux@cite{0}{heylighen_stigmergy_2016}
+\abx@aux@segm{0}{0}{heylighen_stigmergy_2016}
+\abx@aux@cite{0}{dorigo_ant_2000}
+\abx@aux@segm{0}{0}{dorigo_ant_2000}
+\abx@aux@cite{0}{goss_self-organized_1989}
+\abx@aux@segm{0}{0}{goss_self-organized_1989}
+\abx@aux@cite{0}{buhl_shape_2009}
+\abx@aux@segm{0}{0}{buhl_shape_2009}
+\abx@aux@cite{0}{deneubourg_blind_1989}
+\abx@aux@segm{0}{0}{deneubourg_blind_1989}
+\abx@aux@cite{0}{goss_self-organized_1989}
+\abx@aux@segm{0}{0}{goss_self-organized_1989}
+\abx@aux@cite{0}{goldstone_self-organized_2006}
+\abx@aux@segm{0}{0}{goldstone_self-organized_2006}
+\abx@aux@cite{0}{helbing_modelling_1997}
+\abx@aux@segm{0}{0}{helbing_modelling_1997}
+\abx@aux@cite{0}{helbing_active_1997}
+\abx@aux@segm{0}{0}{helbing_active_1997}
+\abx@aux@cite{0}{ma_current-reinforced_2013}
+\abx@aux@segm{0}{0}{ma_current-reinforced_2013}
+\abx@aux@cite{0}{doyle_random_nodate}
+\abx@aux@segm{0}{0}{doyle_random_nodate}
+\abx@aux@cite{0}{nakagaki_obtaining_2004}
+\abx@aux@segm{0}{0}{nakagaki_obtaining_2004}
+\abx@aux@cite{0}{barthelemy_lines_2025}
+\abx@aux@segm{0}{0}{barthelemy_lines_2025}
+\abx@aux@cite{0}{patwardhan_symmetry_2024}
+\abx@aux@segm{0}{0}{patwardhan_symmetry_2024}
+\abx@aux@cite{0}{aldous_optimal_2019}
+\abx@aux@segm{0}{0}{aldous_optimal_2019}
+\abx@aux@cite{0}{blake_fruit_2004}
+\abx@aux@segm{0}{0}{blake_fruit_2004}
+\abx@aux@cite{0}{ganskopp_least-effort_2000}
+\abx@aux@segm{0}{0}{ganskopp_least-effort_2000}
+\abx@aux@cite{0}{kashetsky_cognitive_2021}
+\abx@aux@segm{0}{0}{kashetsky_cognitive_2021}
+\abx@aux@cite{0}{valderrama-zafra_assessing_2025}
+\abx@aux@segm{0}{0}{valderrama-zafra_assessing_2025}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Results}{49}{section.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}Qualitative trail system patterns depend on configurations of destinations}{49}{subsection.2.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}Environmental properties determine expansiveness of trail system}{50}{subsection.2.3.2}\protected@file@percent }
+\abx@aux@cite{0}{aldous_optimal_2019}
+\abx@aux@segm{0}{0}{aldous_optimal_2019}
+\abx@aux@cite{0}{perna_animal_2014}
+\abx@aux@segm{0}{0}{perna_animal_2014}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.3}Walkers allocate trail budget efficiently}{51}{subsection.2.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.4}Network geometry varies predictably with strength of trail preference}{51}{subsection.2.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.5}Systems may exhibit multiple attracting states}{52}{subsection.2.3.5}\protected@file@percent }
+\abx@aux@cite{0}{sridhar_geometry_2021}
+\abx@aux@segm{0}{0}{sridhar_geometry_2021}
+\abx@aux@cite{0}{brazil_history_2014}
+\abx@aux@segm{0}{0}{brazil_history_2014}
+\abx@aux@cite{0}{perna_animal_2014}
+\abx@aux@segm{0}{0}{perna_animal_2014}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Discussion}{53}{section.2.4}\protected@file@percent }
+\abx@aux@cite{0}{bruce_allometric_2012}
+\abx@aux@segm{0}{0}{bruce_allometric_2012}
+\abx@aux@cite{0}{goldstone_self-organized_2006}
+\abx@aux@segm{0}{0}{goldstone_self-organized_2006}
+\abx@aux@cite{0}{helbing_modelling_1997}
+\abx@aux@segm{0}{0}{helbing_modelling_1997}
+\abx@aux@cite{0}{helbing_active_1997}
+\abx@aux@segm{0}{0}{helbing_active_1997}
+\abx@aux@cite{0}{perna_animal_2014}
+\abx@aux@segm{0}{0}{perna_animal_2014}
+\abx@aux@cite{0}{nomoto_distribution_2025}
+\abx@aux@segm{0}{0}{nomoto_distribution_2025}
+\abx@aux@cite{0}{stears_remotely-sensed_2025}
+\abx@aux@segm{0}{0}{stears_remotely-sensed_2025}
+\abx@aux@cite{0}{farji-brener_branching_2015}
+\abx@aux@segm{0}{0}{farji-brener_branching_2015}
+\abx@aux@cite{0}{ankowitsch_trample_2010}
+\abx@aux@segm{0}{0}{ankowitsch_trample_2010}
+\abx@aux@cite{0}{remis_elephants_2020}
+\abx@aux@segm{0}{0}{remis_elephants_2020}
+\abx@aux@cite{0}{jacobs_death_1992}
+\abx@aux@segm{0}{0}{jacobs_death_1992}
+\abx@aux@cite{0}{jr_strong_2019}
+\abx@aux@segm{0}{0}{jr_strong_2019}
+\abx@aux@cite{0}{guihaire_transit_2008}
+\abx@aux@segm{0}{0}{guihaire_transit_2008}
+\abx@aux@cite{0}{valderrama-zafra_assessing_2025}
+\abx@aux@segm{0}{0}{valderrama-zafra_assessing_2025}
+\abx@aux@cite{0}{kashetsky_cognitive_2021}
+\abx@aux@segm{0}{0}{kashetsky_cognitive_2021}
+\abx@aux@cite{0}{tuia_perspectives_2022}
+\abx@aux@segm{0}{0}{tuia_perspectives_2022}
+\abx@aux@cite{0}{walter_trex_nodate}
+\abx@aux@segm{0}{0}{walter_trex_nodate}
+\abx@aux@cite{0}{mcdermid_mapping_2025}
+\abx@aux@segm{0}{0}{mcdermid_mapping_2025}
+\abx@aux@cite{0}{stears_remotely-sensed_2025}
+\abx@aux@segm{0}{0}{stears_remotely-sensed_2025}
+\abx@aux@cite{0}{strandburg-peshkin_habitat_2017}
+\abx@aux@segm{0}{0}{strandburg-peshkin_habitat_2017}
+\abx@aux@cite{0}{valderrama-zafra_assessing_2025}
+\abx@aux@segm{0}{0}{valderrama-zafra_assessing_2025}
+\abx@aux@cite{0}{pappalardo_future_2023}
+\abx@aux@segm{0}{0}{pappalardo_future_2023}
+\abx@aux@cite{0}{kays_terrestrial_2015}
+\abx@aux@segm{0}{0}{kays_terrestrial_2015}
+\abx@aux@cite{0}{krause_reality_2013}
+\abx@aux@segm{0}{0}{krause_reality_2013}
+\abx@aux@cite{0}{anderson_lightweight_2013}
+\abx@aux@segm{0}{0}{anderson_lightweight_2013}
+\abx@aux@cite{0}{koger_quantifying_2023}
+\abx@aux@segm{0}{0}{koger_quantifying_2023}
+\abx@aux@cite{0}{stears_remotely-sensed_2025}
+\abx@aux@segm{0}{0}{stears_remotely-sensed_2025}
+\abx@aux@cite{0}{kays_movebank_2022}
+\abx@aux@segm{0}{0}{kays_movebank_2022}
+\@writefile{toc}{\contentsline {section}{\numberline {2.5}Methods}{57}{section.2.5}\protected@file@percent }
+\newlabel{methods}{{2.5}{57}{Methods}{section.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.1}Simulation Model Details}{57}{subsection.2.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{The Space}{57}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Points of Interest}{57}{section*.12}\protected@file@percent }
+\abx@aux@cite{0}{kanai_approximate_2001}
+\abx@aux@segm{0}{0}{kanai_approximate_2001}
+\@writefile{toc}{\contentsline {subsubsection}{Least-cost Paths}{58}{section*.13}\protected@file@percent }
+\abx@aux@cite{0}{dijkstra_note_1959}
+\abx@aux@segm{0}{0}{dijkstra_note_1959}
+\abx@aux@cite{0}{de_carufel_note_2014}
+\abx@aux@segm{0}{0}{de_carufel_note_2014}
+\abx@aux@cite{0}{bose_approximating_2024}
+\abx@aux@segm{0}{0}{bose_approximating_2024}
+\abx@aux@cite{0}{bose_approximating_2024}
+\abx@aux@segm{0}{0}{bose_approximating_2024}
+\abx@aux@cite{0}{kanai_approximate_2001}
+\abx@aux@segm{0}{0}{kanai_approximate_2001}
+\@writefile{toc}{\contentsline {subsubsection}{Search algorithm}{59}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Time and Walker Speed}{60}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Ground Improvement and Decay}{60}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Other details}{60}{section*.17}\protected@file@percent }
+\abx@aux@cite{0}{golub_matrix_2013}
+\abx@aux@segm{0}{0}{golub_matrix_2013}
+\@writefile{toc}{\contentsline {subsubsection}{Model parameters}{61}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.2}Analyses}{61}{subsection.2.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Optimality of trail solutions}{61}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Network geometry}{61}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Dynamics}{61}{section*.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces \textbf  {Model parameters.} Parameters, descriptions and their value ranges explored in the paper.}}{62}{table.2.1}\protected@file@percent }
+\newlabel{tab:parameters}{{2.1}{62}{\textbf {Model parameters.} Parameters, descriptions and their value ranges explored in the paper}{table.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces \textbf  {Desire paths and trail systems.} Desire paths and trail systems. (a) Stepping off a sidewalk to cut through the grass leaves an indentation, making it easier to walk the same way. Over time, positive feedback can form a trail; sometimes called a desire path or a game trail(Bramley, 2018) (photo: Alamy). These trails can form entire networks. (b) At Michigan State University, walking paths were allowed to form organically across the lawn before being paved(Scheer, n.d.) (photo: Maxar Technologis, USGS). (c) Similar networks emerge from animal movements, as illustrated by game trails in the Okavango Delta, Botswana (photo © Tony Heald / naturepl.com).}}{63}{figure.2.1}\protected@file@percent }
+\newlabel{fig:1desire-paths}{{2.1}{63}{\textbf {Desire paths and trail systems.} Desire paths and trail systems. (a) Stepping off a sidewalk to cut through the grass leaves an indentation, making it easier to walk the same way. Over time, positive feedback can form a trail; sometimes called a desire path or a game trail(Bramley, 2018) (photo: Alamy). These trails can form entire networks. (b) At Michigan State University, walking paths were allowed to form organically across the lawn before being paved(Scheer, n.d.) (photo: Maxar Technologis, USGS). (c) Similar networks emerge from animal movements, as illustrated by game trails in the Okavango Delta, Botswana (photo © Tony Heald / naturepl.com)}{figure.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces \textbf  {Model of trail formation.} We model self-organized trail network formation using an agent-based model. (a) Walkers compute the least-cost path to their destination. (b) As walkers move, they decrease the cost of ground at rate $\tau _+$, constructing a network of low-cost trails. (c) Unused trail slowly disappears at rate $\tau _-$, returning the ground to its original high-cost state.}}{64}{figure.2.2}\protected@file@percent }
+\newlabel{fig:2model}{{2.2}{64}{\textbf {Model of trail formation.} We model self-organized trail network formation using an agent-based model. (a) Walkers compute the least-cost path to their destination. (b) As walkers move, they decrease the cost of ground at rate $\tau _+$, constructing a network of low-cost trails. (c) Unused trail slowly disappears at rate $\tau _-$, returning the ground to its original high-cost state}{figure.2.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces \textbf  {Walkers form intricate trail systems.} We explore a range of scenarios – logic of how points are arranged and where walkers visit – to see what kind of trail system the walkers produce. a) Fixed points: walkers move between fixed points of interest, creating a network of trails connecting those points. b) Central-place forager: walkers alternate between random, shifting points on the edge of a circle (foraging locations) and the center of the circle (home), creating a tree-like structure. c) Transit: walkers transit the space, moving between random, shifting points on the left and right walls. d) \& e) Random movement: walkers move between shifting points placed randomly throughout the entire space, constructing a network that spans the space. Boundaries at the edges of the simulation are solid (individuals cannot pass through) for all scenarios except that shown in e), in which all boundaries are periodic and c), in which the top and bottom boundary are periodic. Snapshots are taken at doubling periods (400, 800, 1,600, 3,200 and 6,400 time steps) to show how structure develops over time, with $\tau _+ = 0.04$, $\tau _- = 0.001$, $L = 200$ and $C_{ground} = 4$ for each simulation.}}{65}{figure.2.3}\protected@file@percent }
+\newlabel{fig:3walkers-form}{{2.3}{65}{\textbf {Walkers form intricate trail systems.} We explore a range of scenarios – logic of how points are arranged and where walkers visit – to see what kind of trail system the walkers produce. a) Fixed points: walkers move between fixed points of interest, creating a network of trails connecting those points. b) Central-place forager: walkers alternate between random, shifting points on the edge of a circle (foraging locations) and the center of the circle (home), creating a tree-like structure. c) Transit: walkers transit the space, moving between random, shifting points on the left and right walls. d) \& e) Random movement: walkers move between shifting points placed randomly throughout the entire space, constructing a network that spans the space. Boundaries at the edges of the simulation are solid (individuals cannot pass through) for all scenarios except that shown in e), in which all boundaries are periodic and c), in which the top and bottom boundary are periodic. Snapshots are taken at doubling periods (400, 800, 1,600, 3,200 and 6,400 time steps) to show how structure develops over time, with $\tau _+ = 0.04$, $\tau _- = 0.001$, $L = 200$ and $C_{ground} = 4$ for each simulation}{figure.2.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces \textbf  {Trail systems respond to model parameters.} We show trail systems after 10,000 time steps for random shifting points with solid (a) and periodic (b) boundary conditions, and varying trail budgets and trail preferences. As we increase $\tau _+$, walkers create more expansive systems. As we increase $C_{ground}$, walkers generally create more constrained networks with higher-degree angles, but at low trail budgets (bottom row), this is partially reversed and walkers create more expansive networks. In (c), we run simulations with corresponding parameters and averaged over 4 trials to display these trends quantitatively. Solid lines indicate solid boundaries, dashed lines indicate periodic boundaries. Top rows and black lines use $\tau _+ = 0.16$; middle rows and purple lines use $\tau _+ = 0.08$; bottom rows and peach lines use $\tau _+ = 0.04$.}}{66}{figure.2.4}\protected@file@percent }
+\newlabel{fig:4model-parameters}{{2.4}{66}{\textbf {Trail systems respond to model parameters.} We show trail systems after 10,000 time steps for random shifting points with solid (a) and periodic (b) boundary conditions, and varying trail budgets and trail preferences. As we increase $\tau _+$, walkers create more expansive systems. As we increase $C_{ground}$, walkers generally create more constrained networks with higher-degree angles, but at low trail budgets (bottom row), this is partially reversed and walkers create more expansive networks. In (c), we run simulations with corresponding parameters and averaged over 4 trials to display these trends quantitatively. Solid lines indicate solid boundaries, dashed lines indicate periodic boundaries. Top rows and black lines use $\tau _+ = 0.16$; middle rows and purple lines use $\tau _+ = 0.08$; bottom rows and peach lines use $\tau _+ = 0.04$}{figure.2.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.5}{\ignorespaces \textbf  {Optimality of network solutions.} We quantify the efficiency of transportation networks in reference to the "transportation problem": the dual-optimization task of connecting a set of points in space with trail to minimize travel costs between them while simultaneously minimizing the amount of infrastructure (trail) used(Perna \& Latty, 2014). (a) A solution may use maximal (i), minimal (ii), or an intermediate amount (iii) of trail to connect the same three points. (b) When plotted in space with the amount of trail used along one axis, and travel costs (average lowest cost of travel between points) along the other, different solutions fall along a curve. (c) We run 128 simulations with $L = 100$ for 10,000 time steps, with one of two identical configurations of 32 points (indicated by x or o) of interest, fixing $\tau _- = 0.001$ while varying $\tau _+$ from 0.01 to 0.2 (darkening color indicates increasing $\tau _+$) to explore different constraints on the amount of trail. We find that solutions trace a Pareto-efficient curve, where no solution could improve upon the travel costs of any other without requiring more trail, and vice versa.}}{67}{figure.2.5}\protected@file@percent }
+\newlabel{fig:optimality}{{2.5}{67}{\textbf {Optimality of network solutions.} We quantify the efficiency of transportation networks in reference to the "transportation problem": the dual-optimization task of connecting a set of points in space with trail to minimize travel costs between them while simultaneously minimizing the amount of infrastructure (trail) used(Perna \& Latty, 2014). (a) A solution may use maximal (i), minimal (ii), or an intermediate amount (iii) of trail to connect the same three points. (b) When plotted in space with the amount of trail used along one axis, and travel costs (average lowest cost of travel between points) along the other, different solutions fall along a curve. (c) We run 128 simulations with $L = 100$ for 10,000 time steps, with one of two identical configurations of 32 points (indicated by x or o) of interest, fixing $\tau _- = 0.001$ while varying $\tau _+$ from 0.01 to 0.2 (darkening color indicates increasing $\tau _+$) to explore different constraints on the amount of trail. We find that solutions trace a Pareto-efficient curve, where no solution could improve upon the travel costs of any other without requiring more trail, and vice versa}{figure.2.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.6}{\ignorespaces \textbf  {Relationship between ground costs and network angles.} We investigate the relationship between trail preference (cost of moving across untrampled ground vs cost of moving on trail) and geometry of the network produced. (a) We run simulations across a range of trail preference values (highlighted examples left to right with $C_{ground}$ = 1.5, 3.0, and 65.0) for 5,000 steps. (b) We compute all pairwise shortest paths between points of interest in each network. (c) Along each shortest path, we define the "angle of deviation" as the difference in angle between the current trajectory on the path and the vector towards the target at the end of the path. We aggregate angles along all shortest paths to produce a distribution of angle-of-deviation for each value of trail preference. (d) We plot the 90th percentiles from these distributions against the theoretical critical angle $\arccos (C_{ground} / C_{trail})$, revealing a strongly-linear relationship. $\tau _+ = 0.1$, $\tau _- = 0.001$, and $L = 100$ for all simulations in this figure, with $C_{ground}$ ranging from 1.25 to 65.0, with 4 trials at each of 6 different location configurations (2 configurations with 10 POIs, 2 with 15, and 2 with 20).}}{68}{figure.2.6}\protected@file@percent }
+\newlabel{fig:angles}{{2.6}{68}{\textbf {Relationship between ground costs and network angles.} We investigate the relationship between trail preference (cost of moving across untrampled ground vs cost of moving on trail) and geometry of the network produced. (a) We run simulations across a range of trail preference values (highlighted examples left to right with $C_{ground}$ = 1.5, 3.0, and 65.0) for 5,000 steps. (b) We compute all pairwise shortest paths between points of interest in each network. (c) Along each shortest path, we define the "angle of deviation" as the difference in angle between the current trajectory on the path and the vector towards the target at the end of the path. We aggregate angles along all shortest paths to produce a distribution of angle-of-deviation for each value of trail preference. (d) We plot the 90th percentiles from these distributions against the theoretical critical angle $\arccos (C_{ground} / C_{trail})$, revealing a strongly-linear relationship. $\tau _+ = 0.1$, $\tau _- = 0.001$, and $L = 100$ for all simulations in this figure, with $C_{ground}$ ranging from 1.25 to 65.0, with 4 trials at each of 6 different location configurations (2 configurations with 10 POIs, 2 with 15, and 2 with 20)}{figure.2.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.7}{\ignorespaces \textbf  {Dynamics and stability of network solutions.} (a) We investigate the stability and dynamics of the trail-network system by running 64 simulations with identical parameters while introducing noise through different starting positions of the walkers. We construct a matrix of the final trail systems of each replica, and perform singular-value decompositions. The matrix decomposes into interpretable "eigen-networks" and their respective weights, giving an indication of how many unique solutions exist in the system. (bi) For some sets of parameters, final network systems decomposed into their first two principal value components cluster into multiple distinct solutions. (bii) When we plot the evolution of these components over time, we observe multiple stable-appearing basins of attraction. (biii) Finally, when we measure the efficiency of the final networks (see Fig 5), we see that clustering in decomposition-space corresponds to functionally different solutions. (ci-iii) For other sets of parameters, network systems don't cluster in decomposed space. In (i-iii), points and lines are colored by their final weights of their first component in the decomposition in (a), further highlighting the stability in (b) and lack of structure in (c). Simulations in (b) use $\tau _- = 0.0005$, $\tau _+ = 0.005$, 8 locations, and $C_{ground} = 2.0$. Simulations in (c) use $\tau _- = 0.001$, $\tau _+ = 0.01$, 8 locations, and $C_{ground} = 8.0$. All simulations use $L = 100$, and 20,000 time steps.}}{69}{figure.2.7}\protected@file@percent }
+\newlabel{fig:dynamics}{{2.7}{69}{\textbf {Dynamics and stability of network solutions.} (a) We investigate the stability and dynamics of the trail-network system by running 64 simulations with identical parameters while introducing noise through different starting positions of the walkers. We construct a matrix of the final trail systems of each replica, and perform singular-value decompositions. The matrix decomposes into interpretable "eigen-networks" and their respective weights, giving an indication of how many unique solutions exist in the system. (bi) For some sets of parameters, final network systems decomposed into their first two principal value components cluster into multiple distinct solutions. (bii) When we plot the evolution of these components over time, we observe multiple stable-appearing basins of attraction. (biii) Finally, when we measure the efficiency of the final networks (see Fig 5), we see that clustering in decomposition-space corresponds to functionally different solutions. (ci-iii) For other sets of parameters, network systems don't cluster in decomposed space. In (i-iii), points and lines are colored by their final weights of their first component in the decomposition in (a), further highlighting the stability in (b) and lack of structure in (c). Simulations in (b) use $\tau _- = 0.0005$, $\tau _+ = 0.005$, 8 locations, and $C_{ground} = 2.0$. Simulations in (c) use $\tau _- = 0.001$, $\tau _+ = 0.01$, 8 locations, and $C_{ground} = 8.0$. All simulations use $L = 100$, and 20,000 time steps}{figure.2.7}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Scales of animal mobility}{70}{chapter.3}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}Abstract}{70}{section.3.1}\protected@file@percent }
+\abx@aux@cite{0}{laube_low_2015}
+\abx@aux@segm{0}{0}{laube_low_2015}
+\abx@aux@cite{0}{atkinson_scale-free_2002}
+\abx@aux@segm{0}{0}{atkinson_scale-free_2002}
+\abx@aux@cite{0}{ramos-fernandez_levy_2004}
+\abx@aux@segm{0}{0}{ramos-fernandez_levy_2004}
+\abx@aux@cite{0}{mashanova_evidence_2010}
+\abx@aux@segm{0}{0}{mashanova_evidence_2010}
+\abx@aux@cite{0}{humphries_environmental_2010}
+\abx@aux@segm{0}{0}{humphries_environmental_2010}
+\abx@aux@cite{0}{reynolds_levy_2009}
+\abx@aux@segm{0}{0}{reynolds_levy_2009}
+\abx@aux@cite{0}{benhamou_how_2007}
+\abx@aux@segm{0}{0}{benhamou_how_2007}
+\abx@aux@cite{0}{edwards_revisiting_2007}
+\abx@aux@segm{0}{0}{edwards_revisiting_2007}
+\abx@aux@cite{0}{edwards_overturning_2011}
+\abx@aux@segm{0}{0}{edwards_overturning_2011}
+\abx@aux@cite{0}{newman_power_2005}
+\abx@aux@segm{0}{0}{newman_power_2005}
+\abx@aux@cite{0}{benhamou_scales_2014}
+\abx@aux@segm{0}{0}{benhamou_scales_2014}
+\abx@aux@cite{0}{pappalardo_future_2023}
+\abx@aux@segm{0}{0}{pappalardo_future_2023}
+\abx@aux@cite{0}{brockmann_scaling_2006}
+\abx@aux@segm{0}{0}{brockmann_scaling_2006}
+\abx@aux@cite{0}{gonzalez_understanding_2008}
+\abx@aux@segm{0}{0}{gonzalez_understanding_2008}
+\abx@aux@cite{0}{schlapfer_universal_2021}
+\abx@aux@segm{0}{0}{schlapfer_universal_2021}
+\abx@aux@cite{0}{zhao_explaining_2015}
+\abx@aux@segm{0}{0}{zhao_explaining_2015}
+\abx@aux@cite{0}{alessandretti_scales_2020}
+\abx@aux@segm{0}{0}{alessandretti_scales_2020}
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Introduction}{71}{section.3.2}\protected@file@percent }
+\abx@aux@cite{0}{kays_movebank_2022}
+\abx@aux@segm{0}{0}{kays_movebank_2022}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Methods}{72}{section.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Data}{72}{subsection.3.3.1}\protected@file@percent }
+\abx@aux@cite{0}{aslak_infostop_2020}
+\abx@aux@segm{0}{0}{aslak_infostop_2020}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces \textbf  {Container model.} The Container model from Scales of Human Mobility detects hidden spatial structure in GPS trajectories. (a) Raw GPS trajectories are preprocessed into `stops' (circles) and `trips' (straight lines). (b) A dendrogram of stops is constructed using complete-linkage clustering, also known as farthest neighbor clustering. Dashed lines are slices of the dendogram, which are the $N$ potential container layers, where $N$ is the number of `stops'. (c) Container layers are identified using a maximum-likelihood method and an AIC criterium to avoid overfitting. (d) Example trajectories and resultant containers for African bush elephant, Eurasian oystercatcher, and California sea lion.}}{73}{figure.3.1}\protected@file@percent }
+\newlabel{fig:1container-model}{{3.1}{73}{\textbf {Container model.} The Container model from Scales of Human Mobility detects hidden spatial structure in GPS trajectories. (a) Raw GPS trajectories are preprocessed into `stops' (circles) and `trips' (straight lines). (b) A dendrogram of stops is constructed using complete-linkage clustering, also known as farthest neighbor clustering. Dashed lines are slices of the dendogram, which are the $N$ potential container layers, where $N$ is the number of `stops'. (c) Container layers are identified using a maximum-likelihood method and an AIC criterium to avoid overfitting. (d) Example trajectories and resultant containers for African bush elephant, Eurasian oystercatcher, and California sea lion}{figure.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}Preprocessing and stop detection}{73}{subsection.3.3.2}\protected@file@percent }
+\abx@aux@cite{0}{smolak_optimalstop_2027}
+\abx@aux@segm{0}{0}{smolak_optimalstop_2027}
+\abx@aux@cite{0}{levin_problem_1992}
+\abx@aux@segm{0}{0}{levin_problem_1992}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Stop radius and animal speeds}{74}{subsection.3.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.4}Container model}{74}{subsection.3.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.5}Analyses}{76}{subsection.3.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.6}Null-model comparison}{76}{subsection.3.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.7}Temporal rarefaction}{76}{subsection.3.3.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces \textbf  {Number of stops and scales by movement mode.}}}{77}{table.3.1}\protected@file@percent }
+\newlabel{tab:stops-and-scales}{{3.1}{77}{\textbf {Number of stops and scales by movement mode.}}{table.3.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Results}{77}{section.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}Terrestrial animals display a hidden spatial structure in their movements similar to humans.}{77}{subsection.3.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces \textbf  {Number of scales.} Walking and flying species have a characteristic 4 scales, similar to humans (mean 4.18 and 3.80 respectively). Swimming species, in the rare cases in which their movement trajectories contain scales, tend to have fewer (mean 2.85).}}{78}{figure.3.2}\protected@file@percent }
+\newlabel{fig:2-number-of-scales}{{3.2}{78}{\textbf {Number of scales.} Walking and flying species have a characteristic 4 scales, similar to humans (mean 4.18 and 3.80 respectively). Swimming species, in the rare cases in which their movement trajectories contain scales, tend to have fewer (mean 2.85)}{figure.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}Terrestrial animals have a general pattern of 4 spatial scales, analogous to the building, neighborhood, city, region result seen in human societies.}{78}{subsection.3.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.3}Movement mode fundamentally shapes the relationship between species traits and spatial scale.}{79}{subsection.3.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}Discussion}{79}{section.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.6}Supplementary Text 1 - Extended Figures}{82}{section.3.6}\protected@file@percent }
+\gdef \LT@i {\LT@entry 
+    {1}{92.7322pt}\LT@entry 
+    {1}{107.35982pt}\LT@entry 
+    {1}{44.26617pt}\LT@entry 
+    {1}{35.98851pt}\LT@entry 
+    {1}{38.66623pt}\LT@entry 
+    {1}{46.99947pt}\LT@entry 
+    {1}{25.63303pt}\LT@entry 
+    {1}{31.79959pt}\LT@entry 
+    {1}{34.91069pt}\LT@entry 
+    {1}{35.26254pt}\LT@entry 
+    {1}{35.26254pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\textbf  {All species stops and scales.}}}{85}{table.3.2}\protected@file@percent }
+\newlabel{tab:all_species_stops_and_scales_}{{3.2}{85}{\textbf {All species stops and scales.}}{table.3.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.7}Supplementary Text 2 – Extended Analyses}{87}{section.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Bibliography}{107}{chapter*.22}\protected@file@percent }
+\abx@aux@read@bbl@mdfivesum{AC2B0C625B01E1655DA3630A607F93E9}
+\abx@aux@read@bblrerun
+\abx@aux@defaultrefcontext{0}{Adamson2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{aldous_optimal_2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{allard2009heterogeneous}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{allard2017asymmetric}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{allard2017risk}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{allard2023role}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{althouse2020}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{anderson_lightweight_2013}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{ankowitsch_trample_2010}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{arganda_common_2012}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Aruffo2022}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{atkinson_scale-free_2002}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{aureli2008fission}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{barthelemy_lines_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{benhamou_how_2007}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{benhamou_scales_2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{berdahl_collective_2018}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{blake_fruit_2004}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{bose_approximating_2024}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Bracis2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{bramley_desire_2018}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{brazil_history_2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{brockmann_scaling_2006}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{bruce_allometric_2012}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{buhl_growth_2006}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{buhl_shape_2009}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{chang2020mobility}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{coutts_exploratory_2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{couzin_self-organization_2003}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{couzin2009fission}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{de_carufel_note_2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{deneubourg_blind_1989}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{di_fiore_route-based_2007}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{dijkstra_note_1959}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Dimitrov2012}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Dimitrov2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{dipple_general_2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{dorigo_ant_2000}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{doyle_random_nodate}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{dykgraaf2021protecting}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{edelstein-keshet_simple_1994}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{edwards_overturning_2011}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{edwards_revisiting_2007}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{eubank2004modelling}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{fabreau2022vaccines}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{farji-brener_branching_2015}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{gable_wolves_2023}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{galvani2005dimensions}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{ganskopp_least-effort_2000}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{gardner2021contact}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{goldstone_self-organized_2006}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{golub_matrix_2013}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{gonzalez_understanding_2008}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Goodreau2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{goss_self-organized_1989}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{grossmann2021heterogeneity}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{guihaire_transit_2008}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{hebert2020beyond}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{hebert2020macroscopic}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{helbing_active_1997}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{helbing_modelling_1997}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{hethcote1994thousand}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{heylighen_stigmergy_2016}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Hong2022}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{humphries_environmental_2010}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{jacobs_death_1992}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{james2006eventbased}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{jin_goat_2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Johnson2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{jr_strong_2019}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kamp2013epidemic}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kanai_approximate_2001}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kashetsky_cognitive_2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kays_movebank_2022}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kays_terrestrial_2015}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kerr2021covasim}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{koger_quantifying_2023}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{kollepara2024ethical}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Kot2020}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{krause_reality_2013}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{laube_low_2015}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{leclerc2020settings}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{lee2020modeling}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Lemaitre2022}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{lewis_human_2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{lewis2021superspreading}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{li2011failure}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{lloydsmith2005superspreading}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{ma_current-reinforced_2013}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{macfarlane_old_2012}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{mashanova_evidence_2010}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Matrajt2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{mcdermid_mapping_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{meyers2007contact}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{miller_both_2013}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Montigny2018}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{nakagaki_obtaining_2004}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{newman_power_2005}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{newmark_high-use_2012}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{nomoto_distribution_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{pappalardo_future_2023}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{patwardhan_symmetry_2024}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{perna_animal_2014}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{pinter-wollman_impact_2017}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{ramos-fernandez_levy_2004}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{remis_elephants_2020}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{reynolds_levy_2009}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{scarpino2016effect}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{scheer_desire_nodate}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{schlapfer_universal_2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{schlapfer2021universal}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{schwaida_long-distance_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{sigaud2017collective}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{sims2021prisons}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{sridhar_geometry_2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{stadnytskyi2021breathing}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Stansfield2023}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{stears_remotely-sensed_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{stonge2021universal}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{stonge2024nonlinear}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{strandburg-peshkin_habitat_2017}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Swan2021}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{tattersall_boreal_2020}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{to2020temporal}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{tuia_perspectives_2022}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{valderrama-zafra_assessing_2025}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{Vickerman2010}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{walter_trex_nodate}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{wang2021airborne}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{wong2020evidence}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{zhang2020changes}{debug/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{zhao_explaining_2015}{debug/global//global/global/global}
+\gdef \@abspage@last{108}
