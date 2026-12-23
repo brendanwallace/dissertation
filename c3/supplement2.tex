@@ -1,1 +1,180 @@
-\section{Supplementary Text 2 – Extended Analyses}
+\section{Supplementary Note 1 – Stop detection}
+
+
+
+\subsection{Example species analysis}
+
+\subsubsection{Methods}
+
+We first selected 9 example species that spanned a wide range of median speeds and movement modes.
+
+% TODO(BW): the font on this is really small. Remake this figure.
+% Consider choosing different example species.
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=\linewidth]{c3/figures/s1-stop-detection/step-lengths.png}
+\caption{\textbf{Step lengths for 9 example species.}}
+\label{fig:ex-species-step-lengths}
+\end{figure}
+
+For each species, we found the number of `stops' using each of the following radii for stop-detection with Infostop.
+
+radius = $[1, 2, 3, 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200]$
+
+The `best' radius was the radius from this list which produced the most stops. The 0.7-best and 0.9-best radius are the smallest radii from the same list of radii that, when used for stop-detection, find at least as many stops as (0.7 or 0.9) times the stops found by the 'best' radius.
+
+This yielded the following radii.
+
+\begin{table}[ht!]
+{\setlength\tabcolsep{3pt}
+\centering
+\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule
+ species & common name & 10\% step & 20\% step & 30\% step & `best' radius & 0.7-best & 0.9-best \\
+\midrule
+Tyto furcata & American Barn Owl & 5.075252 & 13.907351 & 28.814733 & 40 & 30 & 30 \\
+Hydroprogne caspia & Caspian Tern & 6.124363 & 11.611978 & 20.375915 & 15 & 10 & 10 \\
+Haematopus ostralegus & Eurasian oystercatcher & 4.872966 & 10.245452 & 19.285831 & 5 & 3 & 5 \\
+Odobenus rosmarus & Walrus & 76.375779 & 267.538234 & 516.136937 & 200 & 150 & 200 \\
+Milvus milvus & Red kite & 9.515756 & 20.504946 & 39.359839 & 60 & 15 & 30 \\
+Canis lupus & Gray wolf & 2.136792 & 4.121769 & 7.682632 & 20 & 10 & 10 \\
+Trichechus manatus & West Indian manatee & 9.037773 & 17.152603 & 32.624202 & 30 & 10 & 20 \\
+Loxodonta africana & African bush elephant & 22.130420 & 72.415449 & 125.635310 & 150 & 50 & 100 \\
+Testudinidae & Tortoise & 0.942376 & 1.991297 & 3.093663 & 5 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Stop radii used for comparison}.}
+\end{table}
+
+We reran the Container model using these 6 radii, plus fixed radii of 10, 30 and 90 meters for stop detection, and ran the analyses that produced the key results.
+
+
+\subsubsection{Results}
+
+Flying species' numbers of stops appear robust to changing radii; walking species' numbers of stops change meaningfully. We chose tortoises and African bush elephants as these are the most extreme examples on either end of the step-length distributions. Elephants have more stops and subsequently scales for the larger radius (90), and decreasing numbers as radius decreases. Conversely, tortoises have increasing numbers of stops and scales as radius decreases.
+
+Despite these changes, the number of scales and the level of correlation between median step-length and container size appear robust to the choice of stop radius.
+
+\subsection{Full dataset with dynamic radii}
+
+\subsubsection{Methods}
+We reran the model on all available animal species with 0.9-best (the radius that yields 0.9 the number of stops as the `best' radius), the 30\% percentile of step-length, and compare to the original 30m radius.
+
+\subsubsection{Results}
+
+All three of these radii schemes – fixed 30m, 30\% percentile of GPS-trajectory step length, and radius which yields 0.9 of the most stops – show strong agreement in terms of the main model results.
+
+
+% TODO -- add the supplementary figures in here
+
+
+
+\section{Supplementary Note 2 – Null model}
+
+Do random walks display scales in their movement?
+Do the main results show up in data generated randomly?
+
+\subsection{Initial Exploration}
+
+\subsubsection{Methods}
+
+We considered two types of random walks.
+
+All are `mere randow walks' (MRW) in that 
+
+\subsubsection{Results}
+
+\subsubsection{Discussion}
+
+Would we be able to recreate, in the null model, the linear relationship between median step length and smallest-container size shown in Figure 3? Yes.
+All exponential distributions are the same with scaling. (If X(t) \~ Exp(r), then kX(t) \~ Exp(r / k). And if X(t) \~ Exp(r), then X(kt) \~ Exp(kr)). So if we had a set of exponential walks with different rate parameters, we would have identical nested containers, at different scales proportionate to the different rate parameters (so long as we scale the stop-radius with the step lengths).
+
+Why does this produce scales? In a random walk, visits to stops are spatially correlated: the walker is more likely to visit nearby locations. This is true at a local level, and at a larger level – after a walker leaves an area it is unlikely to return to that area. This should produce nested containers. In fact, it should produce arbitrarily-many scales dependent only on how long the model runs for.
+
+How many scales and stops should we see in the random walk? The number of scales should be proportional to the logarithm of the duration of the trajectory, whereas the number of stops should be directly proportional to the duration of the trajectory.
+
+
+\subsection{Exponential random walks}
+
+\subsubsection{Methods}
+
+We run exponential random walks with a range of rates:
+RATES = [2 ** i for i in range(3, 12)] (what is this again)
+
+We run 6 trials each, for 365 days (random step every 1 hour).
+
+We then run the model over these synthetic random-walk traces and the GPS trajectories of 9 example species, saving the most recent 30, 60, 120, and 365 days. We consider radii 10m, 30m, and 90m, as well as 'best', '0.9 best', and '30th percentile'.
+
+We revisit the analyses of the main results, with an additional class of movement – random walk.
+
+\subsubsection{Results}
+
+Random walks have a number of scales that increases with the length of the trajectory; by comparison, the number of scales in animal movement appears fixed or to saturate much more quickly (Figs S2.2.1, S2.2.2) (We look at this in more detail in S. Note 3.)
+
+As described in S. Note 2, random walks share the property that median speed and smallest container size are linearly related (Figs S2.2.3)
+
+We generally find that varying between the different stop-detection radius schemes does not affect these results, though the fixed radii underperform the adjustable radii. (Figure S2.2.4, S2.2.5)
+
+
+
+\subsection{RW with empirically-distributed steps \& directions}
+
+
+\subsubsection{Methods}
+
+
+\textbf{Null model.} We scramble the steps \& times of an individual animal's trajectory (maintaining the same directions) using the following code.
+
+\begin{minted}{python}
+import numpy as np
+# `latitudes`, `longitudes` and `T` are arrays of position and time data
+# for an individual.
+
+V = np.vstack((latitudes, longitudes, T))
+delta = (V[:, 1:] - V[:, :-1]).T
+V0 = V[:, 0]
+np.random.shuffle(delta)
+V_shuffled = np.cumsum(np.insert(delta, 0, V0, axis=0), axis=0)
+\end{minted}
+
+
+This method does not account for distortions due to nonlinear (surface-of-a-sphere) latitude/longitude effects.
+These distortions aren't significant for animals that stay in a small range, but for animals that migrate long distances north or south it will cause a noticeable distortion.
+
+\textbf{Run details.} We run the Container model over all the original versions of all Movebank data (up to 10 individuals per species per study) as a control, and run 4 different null-models for each individual.
+We use 30\% speed for stop-detection radius.
+We downsample to 60 minutes.
+For each iteration, we run the model on the most recent 30, 60, 90, 120, 150, 180, 365, and 730 days of the trajectory.
+
+\subsubsection{Results}
+
+There are significantly more stops in the null model than the empirical data. There are more scales in a way that appears to saturate less with longer GPS trajectories. In walkers, the relationship between median speed and smallest container size is present but less apparent in the null model than in the original data. In flyers, this relationship is not in either empirical data or the null model apparent.
+
+\subsubsection{Discussion}
+
+We can apply the central limit theorem to increasingly large samples of steps and conclude that all 2D random walks essentially look the same in terms of space explored over the long run.
+No matter the distribution of step-lengths, the distributions of \emph{sums of many steps} converge towards being normally distributed, even in 2D. The only exceptions being walkers whose distributions don't have a finite mean and variance so CLT doesn't apply -- for example, the pareto-distribution-step walker, which we previously examined.
+
+
+
+
+\section{Supplementary Note 3 – Temporal rarefaction}
+
+\subsubsection{Methods}
+
+For each animal, we run the Container model with the most recent 30, 60, 90, 120, 150, 180, 365 and 730 days of data and compare the results. We include random walkers with exponential-length steps.
+
+For all, we include a maximum of 10 individuals per (species x study). We use 30th-percentile step-length for the stop-detection radius.
+
+Some animals' trajectories are shorter than 730 days (2 years); to address this, we look at the actual number of days seen in the data (in the code we use `days\_binned'), rather than the number of days we filtered down to (called `days\_kept').
+
+We consider the number of stops, the number of identified scales, and the relationship between container-size and median step length; all as functions of the length of the GPS trajectory.
+
+\subsubsection{Results}
+
+The number of stops saturates over time (as gps-trajectory length increases) with animal data or increases only slowly, but continues to increase linearly in a random walk.
+The number of scales saturates to \~4 in flying and walking species, and around 6 in random walks with exponentially-distributed step-length.
+
+The linear relationship between smallest container size and median step length is evident with even 30-60 days' of data in walking species, and remains consistent as the gps trajectory lengthens. 
